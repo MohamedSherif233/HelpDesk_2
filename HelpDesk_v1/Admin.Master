@@ -1,0 +1,121 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="HelpDesk_v1.Admin" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+      <style>
+        #TopPanel {
+            background-color: black;
+            color: white;
+            padding: 0%;
+            
+        }
+
+        #LeftPanel {
+            overflow: auto;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+    <form id="form2" runat="server">
+
+        <dx:ASPxPanel ID="TopPanel" runat="server" FixedPosition="WindowTop" ClientInstanceName="TopPanel" CssClass="topPanel" Collapsible="true" Theme="DevEx" >
+            <Styles>
+               
+                <ExpandedPanel CssClass="expandedPanel" />
+            </Styles>
+            <SettingsAdaptivity CollapseAtWindowInnerWidth="520" />
+            <PanelCollection>
+        <dx:PanelContent runat="server" SupportsDisabledAttribute="True" >
+                    <div style="display: flex; align-items: center; margin: 0%">
+                        <h4>Giza Cable Industries</h4>
+                        <div class="faithContent" style="margin-left: auto; display: flex; align-items: center;">
+                            <dx:ASPxLabel ID="lblWelcome" runat="server" CssClass="welcomeLabel" EnableViewState="false" Font-Bold="true" ForeColor="White" Font-Size="X-Small"></dx:ASPxLabel>
+                            <div style="width: 25px; height: 25px; border-radius: 50%; overflow: hidden; margin-right: 0px; margin-left: 10px;">
+                                <img src="/Content/img/images.png" alt="Profile Image" style="width: 100%; height: 100%; object-fit: cover;" />
+                            </div>
+                            <dx:ASPxButton ID="LogOut" runat="server" Text="Log Out" ForeColor="White" Border-BorderStyle="None" 
+               OnClick="LogOut_Click" Font-Size="X-Small"
+               Style="text-decoration: underline; border: none; background-color: transparent; color: white; margin:0px; padding:0px"
+               CausesValidation="false">
+</dx:ASPxButton>
+                        </div>
+                    </div>
+                </dx:PanelContent>
+            </PanelCollection>
+            <ExpandBarTemplate>
+            </ExpandBarTemplate>
+        </dx:ASPxPanel>
+
+        <dx:ASPxPanel ID="LeftPanel" runat="server" FixedPosition="WindowLeft" Collapsible="true" padding-left="200px" Height="100%" >
+            <SettingsAdaptivity CollapseAtWindowInnerWidth="900" />
+            <PanelCollection>
+                <dx:PanelContent runat="server" SupportsDisabledAttribute="True">
+                    <dx:ASPxNavBar ID="nbMain" runat="server" Theme="Metropolis" EnableTheming="True" Font-Size="X-Small" >
+                        <Groups>
+                                       <dx:NavBarGroup Name="Home" NavigateUrl="~/DefaultAdmin.aspx" Text="Home">
+                                <HeaderStyle Font-Bold="True" />
+                                <ContentStyle Font-Bold="False">
+                                </ContentStyle>
+                            </dx:NavBarGroup>
+
+                                <dx:NavBarGroup Name="Dashboard" Text="Dashboard" NavigateUrl="~/Dashboard.aspx">
+                            </dx:NavBarGroup>
+                            <dx:NavBarGroup Name="Users" Text="Users">
+                                <Items>
+                                    <dx:NavBarItem Name="Users" Text="Users" NavigateUrl="~/Users.aspx">
+                                    </dx:NavBarItem>
+                                </Items>
+                            </dx:NavBarGroup>
+                            <dx:NavBarGroup Name="Roles" Text="Roles">
+                                <Items>
+                                    <dx:NavBarItem Name="Roles" NavigateUrl="~/Roles.aspx" Text="Roles">
+                                    </dx:NavBarItem>
+                                  <%--       <dx:NavBarItem Name="Assign Roles" NavigateUrl="~/AssignRoles.aspx" Text="Assign Roles">
+                                    </dx:NavBarItem> --%>
+                                </Items>
+                            </dx:NavBarGroup>
+
+                                  <dx:NavBarGroup Name="Categories" Text="Categories">
+                                <Items>
+                                    <dx:NavBarItem Name="Roles" NavigateUrl="~/Categories.aspx" Text="Categories">
+                                    </dx:NavBarItem>
+                                </Items>
+                            </dx:NavBarGroup>
+                        
+                          
+                            <dx:NavBarGroup Name="Help Desk" Text="Help Desk">
+                                <HeaderImageCollapsed IconID="support_index_16x16">
+                                </HeaderImageCollapsed>
+                                <Items>
+                                    <dx:NavBarItem NavigateUrl="~/NewTicket.aspx" Name="New Ticket" Text="New Ticket">
+                                    </dx:NavBarItem>
+                                      <dx:NavBarItem NavigateUrl="~/PendingTk.aspx" Name="Pending Tickets" Text="Pending Tickets">
+                                    </dx:NavBarItem>
+                                    <dx:NavBarItem Name="Ticket List" NavigateUrl="~/TKList.aspx" Text="Ticket List">
+                                    </dx:NavBarItem>
+                                </Items>
+                            </dx:NavBarGroup>
+                        </Groups>
+                    </dx:ASPxNavBar>
+                </dx:PanelContent>
+            </PanelCollection>
+        </dx:ASPxPanel>
+              
+            <div class="privateContent" >
+             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+            </div>
+        
+    </form>
+
+
+
+
+</html>
+
+
