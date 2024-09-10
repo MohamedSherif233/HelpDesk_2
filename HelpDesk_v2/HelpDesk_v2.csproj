@@ -121,8 +121,11 @@
     <Content Include="Content\js\Dashboard\jquery.min.js" />
     <Content Include="Content\js\Dashboard\sb-admin-2.min.js" />
     <Content Include="Content\js\sweetalert\JavaScript.js" />
+    <Content Include="Css\Custom.css" />
+    <Content Include="Css\styles.css" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="Scripts\Script.js" />
     <Content Include="UserControl\CategoriesUserControl.ascx" />
     <Content Include="UserControl\DashboardUserControl.ascx" />
     <Content Include="UserControl\NewTicketUserControl.ascx" />
