@@ -24,7 +24,7 @@ namespace HelpDesk.BL.Servises
         public Dictionary<string, int> GetStateCounts()
         {
             var stateCounts = _context.Tickets
-                .Where(t => !t.IsDeleted.HasValue || !t.IsDeleted.Value) // Exclude deleted tickets
+                .Where(t => !t.IsDeleted.HasValue || !t.IsDeleted.Value) 
                 .GroupBy(t => t.StateId)
                 .Select(g => new
                 {
@@ -43,7 +43,6 @@ namespace HelpDesk.BL.Servises
         {
             return _context.Departments.ToList();
         }
-
         public List<HelpDesk.Db.Category> GetCategory()
         {
             return _context.Categories.ToList();
@@ -117,30 +116,7 @@ namespace HelpDesk.BL.Servises
         }
 
 
-        //public Guid AssignRole(Guid userId, Guid roleId)
-        //{
-        //    using (var transaction = _context.Database.BeginTransaction())
-        //    {
-        //        try
-        //        {
-        //            var newAssign = new HelpDesk.Db.aspnet_UsersInRoles
-        //            {
-        //                UserId = userId,
-        //                RoleId = roleId
-        //            };
-        //            _context.aspnet_UsersInRoles.Add(newAssign);
-        //            _context.SaveChanges();
-
-        //            transaction.Commit();
-        //            return roleId; // Return the roleId or any other relevant value
-        //        }
-        //        catch (Exception)
-        //        {
-        //            transaction.Rollback();
-        //            throw;
-        //        }
-        //    }
-        //}
+   
         public List<HelpDesk.Db.DTO.AssignTicketDTO> GetAssignedTickets(Guid ticketId)
         {
             var tickets = (from assignTicket in _context.AssignTickets
@@ -155,62 +131,10 @@ namespace HelpDesk.BL.Servises
 
             return tickets;
         }
-        //public List<HelpDesk.Db.DTO.TicketDataDTO> GetTickets()
-        //{
-        //    var tickets = (from t in _context.Tickets
-        //                   join c in _context.Categories on t.CategoryId equals c.CategoryId into cj
-        //                   from c in cj.DefaultIfEmpty()
-        //                   join supc in _context.SubCategories on t.SubCategoryId equals supc.SubCategoryId into supcj
-        //                   from supc in supcj.DefaultIfEmpty()
-        //                   join b in _context.BusinessUnits on t.BID equals b.BID into bj
-        //                   from b in bj.DefaultIfEmpty()
-        //                   join dep in _context.Departments on t.DeptId equals dep.DeptId into depj
-        //                   from dep in depj.DefaultIfEmpty()
-        //                   join todep in _context.Departments on t.ToDeptId equals todep.DeptId into todepj
-        //                   from todep in todepj.DefaultIfEmpty()
-        //                   join s in _context.States on t.StateId equals s.StateId into sj
-        //                   from s in sj.DefaultIfEmpty()
-        //                   join p in _context.Priorities on t.PriorityId equals p.PriorityId into pj
-        //                   from p in pj.DefaultIfEmpty()
-        //                   join cby in _context.aspnet_Users on t.Createdby equals cby.UserId into cbyj
-        //                   from cby in cbyj.DefaultIfEmpty()
-        //                   join mby in _context.aspnet_Users on t.Modifyby equals mby.UserId into mbyj
-        //                   from mby in mbyj.DefaultIfEmpty()
-        //                   join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
-        //                   from rby in rbyj.DefaultIfEmpty()
-        //                   where t.IsDeleted != true
-        //                   select new TicketDataDTO
-        //                   {
-        //                       Ticket_Id = t.Ticket_Id,
-        //                       Ticket_NO = t.Ticket_NO,
-        //                       Createdby = cby.FullName ?? "N/A",
-        //                       Requestedby = rby.FullName ?? "N/A",
-        //                       CreatedOn = t.CreatedOn,
-        //                       CategoryName = c.CategoryName ?? "N/A",
-        //                       Modifyby = mby.FullName ?? "N/A",
-        //                       ModifyOn = t.ModifyOn,
-        //                       SubCategoryName = supc.SubCategoryName ?? "N/A",
-        //                       BTxt = b.BTxt ?? "N/A",
-        //                       DeptTxt = dep.DeptTxt ?? "N/A",
-        //                       ToDeptTxt = todep.DeptTxt ?? "N/A",
-        //                       PriorityTxt = p.PriorityTxt ?? "N/A",
-        //                       StateTxt = s.StateTxt ?? "N/A",
-        //                       StartDate = t.StartDate,
-        //                       DueDate = t.DueDate,
-        //                       Subject = t.Subject ?? "N/A",
-        //                       Description = t.Description ?? "N/A",
-        //                       Notes = t.Notes ?? "N/A",
 
-
-
-        //                   }).ToList();
-
-        //    return tickets;
-        //}
 
         public List<HelpDesk.Db.DTO.TicketDataDTO> GetTickets()
         {
-            // استرجاع التذاكر من قاعدة البيانات أولاً
             var ticketEntities = (from t in _context.Tickets
                                   join c in _context.Categories on t.CategoryId equals c.CategoryId into cj
                                   from c in cj.DefaultIfEmpty()
@@ -576,6 +500,8 @@ namespace HelpDesk.BL.Servises
 
         //}
 
+
+
         public string GenerateNextTicketNO()
         {
             string newTicketNO = "TK-0001";
@@ -657,6 +583,19 @@ namespace HelpDesk.BL.Servises
                     transaction.Rollback();
                     throw;
                 }
+            }
+        }
+
+
+
+        public void TicketApproval(Guid ticket_ID, Guid approvedby)
+        {
+            var existingTicket = _context.Tickets.Find(ticket_ID);
+            if (existingTicket != null)
+            {
+                existingTicket.Approvedby = approvedby;
+                existingTicket.ApprovedOn = DateTime.Now;
+                _context.SaveChanges();
             }
         }
 

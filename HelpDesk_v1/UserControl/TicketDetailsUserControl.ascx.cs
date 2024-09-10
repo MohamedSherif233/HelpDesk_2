@@ -166,6 +166,10 @@ namespace HelpDesk_v1.UserControl
             }
         }
 
+     
+
+
+
         private void BindListBox()
         {
             Guid ticketId;
@@ -379,6 +383,9 @@ namespace HelpDesk_v1.UserControl
                 Response.Write("An error occurred: " + ex.Message);
             }
         }
+
+
+
         protected void bReply_Click(object sender, EventArgs e)
         {
             try

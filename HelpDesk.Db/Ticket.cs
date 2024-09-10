@@ -44,7 +44,7 @@ namespace HelpDesk.Db
         public DateTime? DueDate { get; set; }
 
 
-    public Guid? Requestedby { get; set; }
+        public Guid? Requestedby { get; set; }
 
         public Guid? Createdby { get; set; }
 
@@ -55,6 +55,10 @@ namespace HelpDesk.Db
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? ModifyOn { get; set; }
+        public Guid? Approvedby { get; set; }
+
+        [Column(TypeName = "smalldatetime")]
+        public DateTime? ApprovedOn { get; set; }
 
         public bool? IsDeleted { get; set; }
 

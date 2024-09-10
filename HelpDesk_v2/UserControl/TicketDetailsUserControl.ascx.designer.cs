@@ -33,6 +33,15 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxButton bTicketCancel;
 
         /// <summary>
+        /// bTicketApprovalPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxButton bTicketApprovalPopup;
+
+        /// <summary>
         /// PrintTicket control.
         /// </summary>
         /// <remarks>
@@ -40,6 +49,24 @@ namespace HelpDesk_v1.UserControl
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxButton PrintTicket;
+
+        /// <summary>
+        /// PopupControl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxPopupControl PopupControl;
+
+        /// <summary>
+        /// txtConfirmationmessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxLabel txtConfirmationmessage;
 
         /// <summary>
         /// ASPxPageControl1 control.

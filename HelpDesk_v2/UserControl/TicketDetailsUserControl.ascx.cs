@@ -462,5 +462,46 @@ namespace HelpDesk_v1.UserControl
                 GridViewFiles.DataBind();
             }
         }
+
+
+        protected void bTicketApprovalPopup_Click(object sender, EventArgs e)
+        {
+            PopupControl.ShowOnPageLoad = true;
+        }
+        protected void bTicketApprovalCancelPopup_Click(object sender, EventArgs e)
+        {
+            PopupControl.ShowOnPageLoad = false;
+        }
+        protected void bTicketApproval_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Guid loggedInUserId = GetLoggedInUserId();
+                Guid ticket_ID = new Guid(TicketID.Text);
+                _ticketService.TicketApproval(ticket_ID, loggedInUserId);
+                PopupControl.ShowOnPageLoad = false;
+                string currentPage = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
+                string redirectUrl = $"{currentPage}?ID={ticket_ID}";
+                string script = $@"
+            <script>
+                Swal.fire({{
+                    title: 'Success!',
+                    text: ' Ticket Approved .',
+                    icon: 'success',
+                    showConfirmButton: true,
+                    timer: 2000
+                }}).then(function() {{
+                    window.location.href = '{redirectUrl}';
+                }});
+            </script>
+        ";
+                Page.ClientScript.RegisterStartupScript(this.GetType(), "SweetAlert", script, false);
+            }
+            catch (Exception ex)
+            {
+                Response.Redirect("~/Errorpage.aspx");
+                Response.Write("An error occurred: " + ex.Message);
+            }
+        }
     }
 }

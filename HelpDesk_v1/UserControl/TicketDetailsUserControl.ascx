@@ -1,6 +1,8 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="TicketDetailsUserControl.ascx.cs" Inherits="HelpDesk_v1.UserControl.TicketDetailsUserControl" %>
 <%@ Register Assembly="DevExpress.Web.ASPxHtmlEditor.v21.2, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web.ASPxHtmlEditor" TagPrefix="dx" %>
 
+<%@ Register assembly="DevExpress.Web.ASPxSpellChecker.v21.2, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" namespace="DevExpress.Web.ASPxSpellChecker" tagprefix="dx" %>
+
 <script src="../Content/js/sweetalert/JavaScript.js"></script>
 
 
@@ -15,10 +17,11 @@
     <dx:ASPxButton ID="bTicketCancel" runat="server" Text="Cancel"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="bTicketCancel_Click" Enabled="false" >
         <Image IconID="outlookinspired_cancel_svg_16x16">
         </Image>
-    </dx:ASPxButton>
-         <dx:ASPxButton ID="PrintTicket" runat="server" Text="Print"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="PrintTicket_Click">
+    </dx:ASPxButton>  
+
+   <dx:ASPxButton ID="PrintTicket" runat="server" Text="Print"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="PrintTicket_Click">
                 <Image IconID="print_print_16x16" />
-            </dx:ASPxButton>
+   </dx:ASPxButton>
 </div>
 <hr style="background-color: orangered; color: orangered; height: 3px" />
 <br />

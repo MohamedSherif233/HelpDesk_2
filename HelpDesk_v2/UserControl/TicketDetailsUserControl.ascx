@@ -16,6 +16,10 @@
         <Image IconID="outlookinspired_cancel_svg_16x16">
         </Image>
     </dx:ASPxButton>
+        <dx:ASPxButton ID="bTicketApprovalPopup" runat="server" Text="Approval"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="bTicketApprovalPopup_Click"  >
+        <Image IconID="businessobjects_bo_validation_svg_16x16">
+        </Image>
+    </dx:ASPxButton>
          <dx:ASPxButton ID="PrintTicket" runat="server" Text="Print"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="PrintTicket_Click">
                 <Image IconID="print_print_16x16" />
             </dx:ASPxButton>
@@ -23,7 +27,50 @@
 <hr style="background-color: orangered; color: orangered; height: 3px" />
 <br />
 
+  <dx:ASPxPopupControl ID="PopupControl" runat="server" ShowOnPageLoad="false" ClientInstanceName="modal1" HeaderText="Confirmation Message" CloseOnEscape="false" CloseAction="CloseButton" ShowFooter="true" Font-Size="Small">
+        <ContentStyle Paddings-Padding="0" Paddings-PaddingTop="12">
+            <Paddings Padding="0px" PaddingTop="12px" PaddingLeft="30%" PaddingBottom="12px"></Paddings>
+        </ContentStyle>
+        <SettingsAdaptivity Mode="Always" VerticalAlign="WindowCenter" MaxWidth="30%" />
+        <ContentCollection>
+            <dx:PopupControlContentControl>
+                      <dx:ASPxLabel ID="txtConfirmationmessage" runat="server" Font-Size="Small" Font-Bold="true"
+                        Text="Do you want to approve this ticket ? " Border-BorderStyle="None"></dx:ASPxLabel>
+                
+            </dx:PopupControlContentControl>
+        </ContentCollection>
 
+
+        <FooterTemplate>
+            <dx:ASPxFormLayout runat="server" ID="footerFormLayout" Width="100%" CssClass="clearPaddings">
+                <Styles LayoutItem-CssClass="clearPaddings" LayoutGroup-CssClass="clearPaddings" />
+                <Items>
+                    <dx:LayoutGroup GroupBoxDecoration="None">
+                        <Paddings Padding="0" />
+                        <Items>
+                            <dx:LayoutItem ShowCaption="False">
+                                <LayoutItemNestedControlCollection>
+                                    <dx:LayoutItemNestedControlContainer>
+                                        <div class="buttonsContainer">
+                                            <dx:ASPxButton ID="bTicketApprovalCancelPopup" runat="server" CssClass="cancelButton" Text="Cancel" AutoPostBack="false" Width="80" Theme="Metropolis" Font-Size="XX-Small"  OnClick="bTicketApprovalCancelPopup_Click">
+                                                <ClientSideEvents Click="function(s, e) { modal1.Hide(); }" />
+                                                <Image IconID="actions_cancel_16x16"></Image>
+                                            </dx:ASPxButton>
+                                               <dx:ASPxButton ID="bTicketApproval" runat="server" Text="Approval"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="bTicketApproval_Click" >
+                                                  <Image IconID="businessobjects_bo_validation_svg_16x16">
+                                               </Image>
+                                           </dx:ASPxButton>
+                                        </div>
+                                    </dx:LayoutItemNestedControlContainer>
+                                </LayoutItemNestedControlCollection>
+                            </dx:LayoutItem>
+
+                        </Items>
+                    </dx:LayoutGroup>
+                </Items>
+            </dx:ASPxFormLayout>
+        </FooterTemplate>
+    </dx:ASPxPopupControl>
 <dx:ASPxPageControl ID="ASPxPageControl1" runat="server"  Font-Size="XX-Small" Width="100%" Height="350px"
     CssClass="dxtcFixed dxtcAligned horizontal-center-aligned" TabAlign="Justify" ActiveTabIndex="0" EnableTabScrolling="True" Theme="Metropolis"  >
     <TabStyle Paddings-PaddingLeft="50px" Paddings-PaddingRight="50px">
