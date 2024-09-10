@@ -1,9 +1,5 @@
-<<<<<<< HEAD
-﻿using HelpDesk.BL.Servises;
-=======
 ﻿using DevExpress.Web;
 using HelpDesk.BL.Servises;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,21 +17,6 @@ namespace HelpDesk_v1.UserControl
         {
             _ticketService = new TicketService(new HelpDesk.Db.Giza());
             _UploadedFileService = new UploadedFileService(new HelpDesk.Db.Giza());
-<<<<<<< HEAD
-            BusinessUnitList();
-            DepartmentList();
-            PriorityList();
-
-
-
-            if (!IsPostBack)
-            {
-
-                BusinessUnitList();
-                DepartmentList();
-                PriorityList();
-                BindUploadedFiles();
-=======
             LoadCategories();
             BusinessUnitList();
             DepartmentList();
@@ -56,7 +37,6 @@ namespace HelpDesk_v1.UserControl
                 BindUploadedFiles();
                 UserIsAuthorized();
                 PrintTicket.Enabled = false;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 if (Request.QueryString["ID"] != null)
                 {
                     Guid ticketID = new Guid(Request.QueryString["ID"]);
@@ -64,17 +44,6 @@ namespace HelpDesk_v1.UserControl
                     TicketID.Text = ticketID.ToString();
                     BindUploadedFiles();
                     bSave.Enabled = false;
-<<<<<<< HEAD
-                    ASPxFormLayout1.Enabled = false;
-                }
-
-
-            }
-
-        }
-
-        private string GetLoggedInUserFullName()
-=======
                     Requestedby.Enabled = false;
                     BusinessUnit.Enabled = false;
                     Department.Enabled = false;
@@ -120,22 +89,10 @@ namespace HelpDesk_v1.UserControl
         }
 
         private Guid GetLoggedInUserId()
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         {
             if (HttpContext.Current.User.Identity.IsAuthenticated)
             {
                 string username = HttpContext.Current.User.Identity.Name;
-<<<<<<< HEAD
-                string fullName = GetFullNameByUsername(username);
-                return fullName;
-            }
-            else
-            {
-                return "";
-            }
-        }
-        private string GetFullNameByUsername(string username)
-=======
                 Guid userId = GetUserIdByUsername(username);
                 return userId;
             }
@@ -145,17 +102,10 @@ namespace HelpDesk_v1.UserControl
             }
         }
         private Guid GetUserIdByUsername(string username)
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         {
             using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
             {
                 var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
-<<<<<<< HEAD
-                return userProfile?.FullName ?? username;
-            }
-        }
-
-=======
                 return userProfile?.UserId ?? Guid.Empty; // Return Guid.Empty if user not found
             }
         }
@@ -165,20 +115,14 @@ namespace HelpDesk_v1.UserControl
             Response.Redirect("PrintTicket.aspx?id=" + TicketID.Text);
             Response.Redirect("~/TKDetails.aspx?id=" + TicketID.Text);
         }
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         private void BusinessUnitList()
         {
             try
             {
 
                 BusinessUnit.DataSource = _ticketService.GetBusinessUnit();
-<<<<<<< HEAD
-                BusinessUnit.TextField = "Business_unit";
-                BusinessUnit.ValueField = "BU_ID";
-=======
                 BusinessUnit.TextField = "BTxt";
                 BusinessUnit.ValueField = "BID";
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 BusinessUnit.DataBind();
             }
             catch (Exception ex)
@@ -187,22 +131,13 @@ namespace HelpDesk_v1.UserControl
                 Response.Write("An error occurred: " + ex.Message);
             }
         }
-<<<<<<< HEAD
-        private void DepartmentList()
-=======
         private void DepartmentList() 
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         {
             try
             {
                 Department.DataSource = _ticketService.GetDepartment();
-<<<<<<< HEAD
-                Department.TextField = "Department_Name";
-                Department.ValueField = "Dept_ID";
-=======
                 Department.TextField = "DeptTxt";
                 Department.ValueField = "DeptId";
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 Department.DataBind();
 
             }
@@ -211,8 +146,6 @@ namespace HelpDesk_v1.UserControl
                 Response.Redirect("~/Errorpage.aspx");
                 Response.Write("An error occurred: " + ex.Message);
             }
-<<<<<<< HEAD
-=======
 
         }
         private void ToDepartmentList()
@@ -246,20 +179,14 @@ namespace HelpDesk_v1.UserControl
                 Response.Redirect("~/Errorpage.aspx");
                 Response.Write("An error occurred: " + ex.Message);
             }
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         }
         private void PriorityList()
         {
             try
             {
                 Priority.DataSource = _ticketService.GetPriority();
-<<<<<<< HEAD
-                Priority.TextField = "Priority_Name";
-                Priority.ValueField = "ID";
-=======
                 Priority.TextField = "PriorityTxt";
                 Priority.ValueField = "PriorityId";
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 Priority.DataBind();
 
             }
@@ -269,9 +196,6 @@ namespace HelpDesk_v1.UserControl
                 Response.Write("An error occurred: " + ex.Message);
             }
         }
-<<<<<<< HEAD
-
-=======
         private void LoadCategories()
         {
             var categories = _ticketService.GetCategories();
@@ -362,35 +286,10 @@ namespace HelpDesk_v1.UserControl
         //        Response.Write("An error occurred: " + ex.Message);
         //    }
         //}
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         protected void bSave_Click(object sender, EventArgs e)
         {
             try
             {
-<<<<<<< HEAD
-                string loggedInUserFullName = GetLoggedInUserFullName();
-                // Generate a new ticket number
-                Ticket_NO.Text = _ticketService.GenerateNextTicketNO();
-
-                // Add a new ticket and get the generated ID
-                Guid newID = _ticketService.AddTicket(
-                    Ticket_NO.Text,
-                    BusinessUnit.SelectedItem.Text,
-                    Department.SelectedItem.Text,
-                    ToDepartment.SelectedItem.Text,
-                    Priority.SelectedItem.Text,
-                    Subject.Text,
-                    Description.Text,
-                    Notes.Text,
-                    loggedInUserFullName
-                );
-
-
-                // Handle file uploads if files are present
-                if (FileUpload.HasFiles)
-                {
-                    var errorMessages = _UploadedFileService.TicketUploadedFiles(FileUpload.PostedFiles, newID, loggedInUserFullName);
-=======
                 Guid loggedInUserId = GetLoggedInUserId();
 
                 Ticket_NO.Text = _ticketService.GenerateNextTicketNO();
@@ -439,7 +338,6 @@ namespace HelpDesk_v1.UserControl
                 if (FileUpload.HasFiles)
                 {
                     var errorMessages = _UploadedFileService.TicketUploadedFiles(FileUpload.PostedFiles, newID, loggedInUserId);
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
 
                     if (errorMessages.Count > 0)
                     {
@@ -452,34 +350,6 @@ namespace HelpDesk_v1.UserControl
                     }
                 }
 
-<<<<<<< HEAD
-                string script = $@"
-                    <script>
-                        Swal.fire({{
-                            title: 'Success!',
-                            text: 'Data Was Saved Successfully.',
-                            icon: 'success',
-                            showConfirmButton: true,
-                            timer: 2000
-                        }}).then(function() {{
-                            window.location.href = 'CreateNewTicket.aspx?ID={newID}';
-                        }});
-                    </script>
-                ";
-
-                Page.ClientScript.RegisterStartupScript(this.GetType(), "SweetAlert", script, false);
-
-                //    string urlWithID = $"NewTicket.aspx?ID={newID}";
-                //Response.Redirect(urlWithID);
-
-            }
-            catch (Exception ex)
-            {
-                Response.Redirect("~/Errorpage.aspx");
-                Response.Write("An error occurred: " + ex.Message);
-            }
-        }
-=======
                 // Get the current page name
                 string currentPage = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
 
@@ -508,27 +378,11 @@ namespace HelpDesk_v1.UserControl
                 Response.Write("An error occurred: " + ex.Message);
             }
             }
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
 
         private void PopulateInputFields(Guid id)
         {
             try
             {
-<<<<<<< HEAD
-                var TicketData = _ticketService.GetTicketDataByID(id);
-                Ticket_NO.Text = TicketData.Ticket_NO;
-                CreatedBy.Text = TicketData.CreatedBy;
-                CreatedDate.Value = TicketData.CreatedDate;
-                ModifyBy.Text = TicketData.ModifyBy;
-                ModifyDate.Value = TicketData.ModifyDate;
-                BusinessUnit.Text = TicketData.BusinessUnit;
-                Department.Text = TicketData.Department;
-                ToDepartment.Text = TicketData.ToDepartment;
-                Priority.Text = TicketData.Priority;
-                State.Text = TicketData.State;
-                Subject.Text = TicketData.Subject;
-                Description.Text = TicketData.Description;
-=======
                
                 var TicketData = _ticketService.GetTicketDataByID(id);
                 Ticket_NO.Text = TicketData.Ticket_NO;
@@ -544,7 +398,6 @@ namespace HelpDesk_v1.UserControl
                 State.Text = TicketData.StateTxt;
                 Subject.Text = TicketData.Subject;
                 Description.Html = TicketData.Description;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 Notes.Text = TicketData.Notes;
             }
             catch (Exception ex)
@@ -557,11 +410,7 @@ namespace HelpDesk_v1.UserControl
         {
             try
             {
-<<<<<<< HEAD
-                using (var context = new HelpDesk.Db.Giza ())
-=======
                 using (var context = new HelpDesk.Db.Giza())
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 {
                     Guid? bifidValue = null;
                     if (Guid.TryParse(TicketID.Text, out Guid parsedBIFID))

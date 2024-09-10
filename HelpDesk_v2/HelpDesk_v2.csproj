@@ -1,9 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-<<<<<<< HEAD
-=======
   <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -11,11 +8,7 @@
     <ProductVersion>
     </ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
-<<<<<<< HEAD
-    <ProjectGuid>{E3CF0BBC-E849-44ED-B3C8-164DC50B2B08}</ProjectGuid>
-=======
-    <ProjectGuid>{C1E8D810-3BDC-45CE-A983-14B5065A0716}</ProjectGuid>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
+    <ProjectGuid>{FA0FF650-F19F-4AD2-B92D-B0443671E3F5}</ProjectGuid>
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
@@ -29,11 +22,8 @@
     <IISExpressWindowsAuthentication />
     <IISExpressUseClassicPipelineMode />
     <UseGlobalApplicationHostFile />
-<<<<<<< HEAD
-=======
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -53,10 +43,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-<<<<<<< HEAD
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System" />
-=======
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
@@ -66,7 +52,6 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
     <Reference Include="System.Data" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -123,29 +108,21 @@
     <Reference Include="DevExpress.SpellChecker.v21.2.Core, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
   </ItemGroup>
   <ItemGroup>
-<<<<<<< HEAD
+    <Content Include="Content\css\Dashboard\sb-admin-2.min.css" />
+    <Content Include="Content\css\styles.css" />
     <Content Include="Content\img\images.png" />
     <Content Include="Content\img\logo.png" />
     <Content Include="Content\img\logo2.png" />
+    <Content Include="Content\js\Dashboard\bootstrap.bundle.min.js" />
+    <Content Include="Content\js\Dashboard\chart-area-demo.js" />
+    <Content Include="Content\js\Dashboard\chart-pie-demo.js" />
+    <Content Include="Content\js\Dashboard\Chart.min.js" />
+    <Content Include="Content\js\Dashboard\jquery.easing.min.js" />
+    <Content Include="Content\js\Dashboard\jquery.min.js" />
+    <Content Include="Content\js\Dashboard\sb-admin-2.min.js" />
+    <Content Include="Content\js\sweetalert\JavaScript.js" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
-    <Content Include="UserControl\NewTicketUserControl.ascx" />
-    <Content Include="UserControl\TicketDetailsUserControl.ascx" />
-    <Content Include="UserControl\TicketListUserControl.ascx" />
-=======
-    <Content Include="Default.aspx" />
-    <Content Include="Global.asax" />
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Site.master" />
-  </ItemGroup>
-  <ItemGroup>
-<<<<<<< HEAD
-    <Content Include="Web.config" />
-  </ItemGroup>
-  <ItemGroup>
-=======
     <Content Include="UserControl\CategoriesUserControl.ascx" />
     <Content Include="UserControl\DashboardUserControl.ascx" />
     <Content Include="UserControl\NewTicketUserControl.ascx" />
@@ -155,11 +132,15 @@
     <Content Include="UserControl\TicketListUserControl.ascx" />
     <Content Include="UserControl\TKDetailsUserControl.ascx" />
     <Content Include="UserControl\TKListUserControl.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Site.master" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -186,8 +167,6 @@
     <Compile Include="Site.master.designer.cs">
       <DependentUpon>Site.master</DependentUpon>
     </Compile>
-<<<<<<< HEAD
-=======
     <Compile Include="UserControl\CategoriesUserControl.ascx.cs">
       <DependentUpon>CategoriesUserControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -202,13 +181,10 @@
     <Compile Include="UserControl\DashboardUserControl.ascx.designer.cs">
       <DependentUpon>DashboardUserControl.ascx</DependentUpon>
     </Compile>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
     <Compile Include="UserControl\NewTicketUserControl.ascx.cs">
       <DependentUpon>NewTicketUserControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-<<<<<<< HEAD
-=======
     <Compile Include="UserControl\NewTicketUserControl.ascx.designer.cs">
       <DependentUpon>NewTicketUserControl.ascx</DependentUpon>
     </Compile>
@@ -226,28 +202,17 @@
     <Compile Include="UserControl\PendingTkUserControl.ascx.designer.cs">
       <DependentUpon>PendingTkUserControl.ascx</DependentUpon>
     </Compile>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
     <Compile Include="UserControl\TicketDetailsUserControl.ascx.cs">
       <DependentUpon>TicketDetailsUserControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-<<<<<<< HEAD
-=======
     <Compile Include="UserControl\TicketDetailsUserControl.ascx.designer.cs">
       <DependentUpon>TicketDetailsUserControl.ascx</DependentUpon>
     </Compile>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
     <Compile Include="UserControl\TicketListUserControl.ascx.cs">
       <DependentUpon>TicketListUserControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-<<<<<<< HEAD
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="App_Data\" />
-    <Folder Include="Attachments\HelpDesk\Ticket\" />
-  </ItemGroup>
-=======
     <Compile Include="UserControl\TicketListUserControl.ascx.designer.cs">
       <DependentUpon>TicketListUserControl.ascx</DependentUpon>
     </Compile>
@@ -268,20 +233,18 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Attachments\HelpDesk\Reply\" />
     <Folder Include="Attachments\HelpDesk\Ticket\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HelpDesk.BL\HelpDesk.BL.csproj">
-      <Project>{ef4b4e88-87af-4400-a0ff-f197b0b2da6f}</Project>
+      <Project>{EF4B4E88-87AF-4400-A0FF-F197B0B2DA6F}</Project>
       <Name>HelpDesk.BL</Name>
     </ProjectReference>
     <ProjectReference Include="..\HelpDesk.Db\HelpDesk.Db.csproj">
-      <Project>{b31370f7-07ba-4e43-9f48-5c9d8013bf4a}</Project>
+      <Project>{B31370F7-07BA-4E43-9F48-5C9D8013BF4A}</Project>
       <Name>HelpDesk.Db</Name>
     </ProjectReference>
   </ItemGroup>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
@@ -295,11 +258,7 @@
         <WebProjectProperties>
           <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-<<<<<<< HEAD
-          <DevelopmentServerPort>51924</DevelopmentServerPort>
-=======
-          <DevelopmentServerPort>50961</DevelopmentServerPort>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
+          <DevelopmentServerPort>64598</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:50892/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
@@ -311,8 +270,6 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-<<<<<<< HEAD
-=======
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
@@ -321,7 +278,6 @@
     <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
   </Target>
   <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

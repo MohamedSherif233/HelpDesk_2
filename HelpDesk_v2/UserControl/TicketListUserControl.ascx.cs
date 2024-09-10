@@ -14,14 +14,6 @@ namespace HelpDesk_v1.UserControl
         protected void Page_Load(object sender, EventArgs e)
         {
             _ticketService = new TicketService(new HelpDesk.Db.Giza());
-<<<<<<< HEAD
-
-            BindMainGridView();
-        }
-        public void BindMainGridView()
-        {
-            var data = _ticketService.GetTickets();
-=======
             if (!IsPostBack)
             {
                 if (!UserIsAuthorized())
@@ -65,35 +57,12 @@ namespace HelpDesk_v1.UserControl
         public void BindMainGridView()
         {
             var data = _ticketService.GetTicketsbyuserid();
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
             GridView.DataSource = data.ToList();
             GridView.DataBind();
         }
         protected void GridView_HtmlRowPrepared(object sender, DevExpress.Web.ASPxGridViewTableRowEventArgs e)
         {
 
-<<<<<<< HEAD
-            if (e.RowType == DevExpress.Web.GridViewRowType.Data)
-            {
-                string stateValue = Convert.ToString(e.GetValue("State"));
-
-                if (string.Equals(stateValue, "Open", StringComparison.OrdinalIgnoreCase))
-                {
-                    e.Row.BackColor = System.Drawing.Color.Red;
-                    e.Row.ForeColor = System.Drawing.Color.White;
-                }
-            }
-
-            if (e.RowType == DevExpress.Web.GridViewRowType.Data)
-            {
-                string stateValue = Convert.ToString(e.GetValue("State"));
-
-                if (string.Equals(stateValue, "Complete", StringComparison.OrdinalIgnoreCase))
-                {
-                    e.Row.BackColor = System.Drawing.Color.Green;
-                    e.Row.ForeColor = System.Drawing.Color.White;
-
-=======
 
             if (e.RowType == DevExpress.Web.GridViewRowType.Data)
             {
@@ -103,19 +72,11 @@ namespace HelpDesk_v1.UserControl
                 {
                     e.Row.BackColor = System.Drawing.Color.LightGreen;
                     e.Row.ForeColor = System.Drawing.Color.Black;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                 }
             }
 
             if (e.RowType == DevExpress.Web.GridViewRowType.Data)
             {
-<<<<<<< HEAD
-                string stateValue = Convert.ToString(e.GetValue("State"));
-
-                if (string.Equals(stateValue, "Resolved", StringComparison.OrdinalIgnoreCase))
-                {
-                    e.Row.BackColor = System.Drawing.Color.Green;
-=======
                 string stateValue = Convert.ToString(e.GetValue("StateTxt"));
 
                 if (string.Equals(stateValue, "Resolved", StringComparison.OrdinalIgnoreCase))
@@ -133,51 +94,11 @@ namespace HelpDesk_v1.UserControl
                 if (string.Equals(stateValue, "Open", StringComparison.OrdinalIgnoreCase))
                 {
                     e.Row.BackColor = System.Drawing.Color.IndianRed;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
                     e.Row.ForeColor = System.Drawing.Color.White;
 
                 }
             }
 
-<<<<<<< HEAD
-            if (e.RowType == DevExpress.Web.GridViewRowType.Data)
-            {
-                string stateValue = Convert.ToString(e.GetValue("State"));
-
-                if (string.Equals(stateValue, "Onhold", StringComparison.OrdinalIgnoreCase))
-                {
-                    e.Row.BackColor = System.Drawing.Color.Yellow;
-
-
-                }
-            }
-
-            if (e.RowType == DevExpress.Web.GridViewRowType.Data)
-            {
-                string stateValue = Convert.ToString(e.GetValue("State"));
-
-                if (string.Equals(stateValue, "In Progress", StringComparison.OrdinalIgnoreCase))
-                {
-                    e.Row.BackColor = System.Drawing.Color.Aqua;
-                    //e.Row.ForeColor = System.Drawing.Color.White;
-
-
-                }
-            }
-
-            if (e.RowType == DevExpress.Web.GridViewRowType.Data)
-            {
-                string stateValue = Convert.ToString(e.GetValue("State"));
-
-                if (string.Equals(stateValue, "Deferred", StringComparison.OrdinalIgnoreCase))
-                {
-                    e.Row.BackColor = System.Drawing.Color.Black;
-                    e.Row.ForeColor = System.Drawing.Color.White;
-
-
-                }
-            }
-=======
             //if (e.RowType == DevExpress.Web.GridViewRowType.Data)
             //{
             //    string stateValue = Convert.ToString(e.GetValue("StateId"));
@@ -239,7 +160,6 @@ namespace HelpDesk_v1.UserControl
 
             //    }
             //}
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
 
         }
         protected string CalculateDaysDifference(object dataItem)

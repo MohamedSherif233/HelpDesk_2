@@ -33,8 +33,6 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxButton bNew;
 
         /// <summary>
-<<<<<<< HEAD
-=======
         /// PrintTicket control.
         /// </summary>
         /// <remarks>
@@ -44,7 +42,6 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxButton PrintTicket;
 
         /// <summary>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         /// formLayout control.
         /// </summary>
         /// <remarks>
@@ -81,39 +78,13 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxTextBox CreatedBy;
 
         /// <summary>
-<<<<<<< HEAD
-        /// CreatedDate control.
-=======
         /// CreatedOn control.
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-<<<<<<< HEAD
-        protected global::DevExpress.Web.ASPxTextBox CreatedDate;
-
-        /// <summary>
-        /// ModifyBy control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::DevExpress.Web.ASPxTextBox ModifyBy;
-
-        /// <summary>
-        /// ModifyDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::DevExpress.Web.ASPxTextBox ModifyDate;
-=======
         protected global::DevExpress.Web.ASPxTextBox CreatedOn;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
 
         /// <summary>
         /// ASPxFormLayout1 control.
@@ -125,8 +96,6 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxFormLayout ASPxFormLayout1;
 
         /// <summary>
-<<<<<<< HEAD
-=======
         /// Requestedby control.
         /// </summary>
         /// <remarks>
@@ -136,7 +105,6 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxComboBox Requestedby;
 
         /// <summary>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         /// BusinessUnit control.
         /// </summary>
         /// <remarks>
@@ -173,8 +141,6 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxComboBox Priority;
 
         /// <summary>
-<<<<<<< HEAD
-=======
         /// ddlCategory control.
         /// </summary>
         /// <remarks>
@@ -193,7 +159,6 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxComboBox ddlSubCategory;
 
         /// <summary>
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
         /// Subject control.
         /// </summary>
         /// <remarks>
@@ -209,11 +174,7 @@ namespace HelpDesk_v1.UserControl
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-<<<<<<< HEAD
-        protected global::DevExpress.Web.ASPxMemo Description;
-=======
         protected global::DevExpress.Web.ASPxHtmlEditor.ASPxHtmlEditor Description;
->>>>>>> 1685cb1ead13f68a88db1977af778fbc9c58aff1
 
         /// <summary>
         /// Notes control.
