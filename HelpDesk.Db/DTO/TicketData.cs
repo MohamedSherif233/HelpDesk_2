@@ -13,6 +13,7 @@ namespace HelpDesk.Db.DTO
 
         //public Guid  Createdby { get; set; }
         public string Createdby { get; set; }
+        public string Approvedby { get; set; }
 
         //  public Guid Requestedby { get; set; }
         public string Requestedby { get; set; }
@@ -21,8 +22,8 @@ namespace HelpDesk.Db.DTO
         public DateTime? CreatedOn { get; set; }
         public DateTime? StartDate { get; set; }
         public DateTime? DueDate { get; set; }
-
         public DateTime? ModifyOn { get; set; }
+        public DateTime? ApprovedOn { get; set; }
 
 
 

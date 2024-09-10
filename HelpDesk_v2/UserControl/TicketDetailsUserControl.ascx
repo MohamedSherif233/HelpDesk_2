@@ -1,6 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="TicketDetailsUserControl.ascx.cs" Inherits="HelpDesk_v1.UserControl.TicketDetailsUserControl" %>
 <%@ Register Assembly="DevExpress.Web.ASPxHtmlEditor.v21.2, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web.ASPxHtmlEditor" TagPrefix="dx" %>
 
+<%@ Register TagPrefix="dx" Namespace="DevExpress.Web.ASPxSpellChecker" Assembly="DevExpress.Web.ASPxSpellChecker.v21.2, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" %>
 <script src="../Content/js/sweetalert/JavaScript.js"></script>
 
 
@@ -89,8 +90,8 @@
                     <dx:ASPxFormLayout runat="server" ID="formLayout" CssClass="formLayout"  Font-Size="XX-Small" Theme="Default">
                         <SettingsAdaptivity AdaptivityMode="SingleColumnWindowLimit" SwitchToSingleColumnAtWindowInnerWidth="700" />
                         <Items>
-                            <dx:LayoutGroup Caption="Ticket" ColCount="3" GroupBoxDecoration="HeadingLine" UseDefaultPaddings="false" Paddings-PaddingTop="10">
-                                <Paddings PaddingTop="10px"></Paddings>
+                            <dx:LayoutGroup Caption="Ticket" ColCount="4" GroupBoxDecoration="HeadingLine" UseDefaultPaddings="false" Paddings-PaddingTop="10">
+                                <Paddings PaddingTop="0px"></Paddings>
                                 <GroupBoxStyle>
                                     <Caption Font-Bold="true" Font-Size="16" />
                                 </GroupBoxStyle>
@@ -163,7 +164,49 @@
                     </LayoutItemNestedControlCollection>
                     <Paddings PaddingTop="20px"></Paddings>
                 </dx:LayoutItem>
-                                                <dx:LayoutItem Caption="Requested By :" Paddings-PaddingTop="20px">
+
+
+
+                 <dx:LayoutItem Caption="Approved by :"  >
+                    <LayoutItemNestedControlCollection>
+                        <dx:LayoutItemNestedControlContainer>
+                            <dx:ASPxTextBox runat="server" ID="Approvedby" ReadOnly="true" Border-BorderStyle="None"  Font-Size="XX-Small">
+                                <Border BorderStyle="None"></Border>
+                            </dx:ASPxTextBox>
+                        </dx:LayoutItemNestedControlContainer>
+                    </LayoutItemNestedControlCollection>
+                    <Paddings PaddingTop="20px"></Paddings>
+                </dx:LayoutItem>
+
+
+             <dx:LayoutItem Caption="Approved On :"  >
+                    <LayoutItemNestedControlCollection>
+                        <dx:LayoutItemNestedControlContainer>
+                            <dx:ASPxTextBox runat="server" ID="ApprovedOn" ReadOnly="true" Border-BorderStyle="None"  Font-Size="XX-Small">
+                                <Border BorderStyle="None"></Border>
+                            </dx:ASPxTextBox>
+                        </dx:LayoutItemNestedControlContainer>
+                    </LayoutItemNestedControlCollection>
+                    <Paddings PaddingTop="20px"></Paddings>
+                </dx:LayoutItem>
+
+
+                                </Items>
+                            </dx:LayoutGroup>
+                        </Items>
+                    </dx:ASPxFormLayout>
+                    <dx:ASPxFormLayout runat="server" ID="ASPxFormLayout3" CssClass="formLayout"  Font-Size="XX-Small" Theme="Default">
+                        <SettingsAdaptivity AdaptivityMode="SingleColumnWindowLimit" SwitchToSingleColumnAtWindowInnerWidth="700" />
+                        <Items>
+                            <dx:LayoutGroup Caption="" ColCount="3" GroupBoxDecoration="None" UseDefaultPaddings="false" Paddings-PaddingTop="0">
+                                <Paddings PaddingTop="0px" PaddingBottom="0px"></Paddings>
+                                <GroupBoxStyle>
+                                    <Caption Font-Bold="true" Font-Size="16" />
+                                </GroupBoxStyle>
+                                <Items>
+                              
+
+               <dx:LayoutItem Caption="Requested By :" Paddings-PaddingTop="20px">
                     <LayoutItemNestedControlCollection>
                         <dx:LayoutItemNestedControlContainer>
                             <dx:ASPxComboBox ID="Requestedby" runat="server"   Font-Size="XX-Small" Enabled="false" >
@@ -304,12 +347,12 @@
                                           <dx:LayoutItem Caption="AssignTo :"  Paddings-PaddingTop="20px">
                                         <LayoutItemNestedControlCollection>
                                             <dx:LayoutItemNestedControlContainer>
-                                              <dx:ASPxListBox ID="AssignToListBox" runat="server"  Font-Size="XX-Small"  Height="90px" EnableScrolling="True" Enabled="false"></dx:ASPxListBox>
+                                              <dx:ASPxListBox ID="AssignToListBox" runat="server"   Font-Size="XX-Small"  Height="90px" EnableScrolling="True" Enabled="false"></dx:ASPxListBox>
                                             </dx:LayoutItemNestedControlContainer>
                                         </LayoutItemNestedControlCollection>
-
                                         <Paddings PaddingTop="20px"></Paddings>
                                     </dx:LayoutItem>
+
                                     <dx:LayoutItem Caption="Subject :" Width="100%" Paddings-PaddingTop="20px">
                                         <LayoutItemNestedControlCollection>
                                             <dx:LayoutItemNestedControlContainer>
@@ -344,11 +387,12 @@
 
                                         <Paddings PaddingTop="20px"></Paddings>
                                     </dx:LayoutItem>
+
+
                                 </Items>
                             </dx:LayoutGroup>
                         </Items>
                     </dx:ASPxFormLayout>
-
                     <dx:ASPxFormLayout runat="server" ID="ASPxFormLayout1" CssClass="formLayout" Font-Size="Small" Theme="Default">
                         <SettingsAdaptivity AdaptivityMode="SingleColumnWindowLimit" SwitchToSingleColumnAtWindowInnerWidth="700" />
                         <Items>

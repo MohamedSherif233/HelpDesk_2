@@ -150,6 +150,33 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxTextBox ModifyOn;
 
         /// <summary>
+        /// Approvedby control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxTextBox Approvedby;
+
+        /// <summary>
+        /// ApprovedOn control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxTextBox ApprovedOn;
+
+        /// <summary>
+        /// ASPxFormLayout3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxFormLayout ASPxFormLayout3;
+
+        /// <summary>
         /// Requestedby control.
         /// </summary>
         /// <remarks>

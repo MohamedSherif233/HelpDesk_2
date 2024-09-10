@@ -282,6 +282,16 @@ namespace HelpDesk_v1.UserControl
                 ToDepartment.Text = TicketData.ToDeptTxt;
                 Priority.Text = TicketData.PriorityTxt;
                 State.Text = TicketData.StateTxt;
+                Approvedby.Text = TicketData.Approvedby;
+                DateTime approvedOnDate;
+                if (DateTime.TryParse(TicketData.ApprovedOn.ToString(), out approvedOnDate))
+                {
+                    ApprovedOn.Value = approvedOnDate.ToString("dd/MM/yyyy hh:mm:ss tt");
+                }
+                else
+                {
+                    ApprovedOn.Value = "N/A";
+                }
                 Subject.Text = TicketData.Subject;
                 Description.Html = TicketData.Description;
                 Description.ActiveView = HtmlEditorView.Preview;
@@ -419,7 +429,7 @@ namespace HelpDesk_v1.UserControl
                 Response.Write("An error occurred: " + ex.Message);
             }
         }
-            private void BindCardView()
+        private void BindCardView()
         {
             Guid ticketIdValue;
 
@@ -478,7 +488,8 @@ namespace HelpDesk_v1.UserControl
             {
                 Guid loggedInUserId = GetLoggedInUserId();
                 Guid ticket_ID = new Guid(TicketID.Text);
-                _ticketService.TicketApproval(ticket_ID, loggedInUserId);
+                int stateId = 0;
+                _ticketService.TicketApproval(ticket_ID, loggedInUserId, stateId);
                 PopupControl.ShowOnPageLoad = false;
                 string currentPage = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
                 string redirectUrl = $"{currentPage}?ID={ticket_ID}";

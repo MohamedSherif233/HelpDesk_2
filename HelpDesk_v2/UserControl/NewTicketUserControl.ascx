@@ -32,7 +32,7 @@
                 <dx:LayoutItem Caption="Ticket NO :" >
                     <LayoutItemNestedControlCollection>
                         <dx:LayoutItemNestedControlContainer>
-                            <dx:ASPxTextBox runat="server" ID="Ticket_NO" ReadOnly="true" Border-BorderStyle="None" Font-Size="Small" >
+                            <dx:ASPxTextBox runat="server" ID="Ticket_NO" ReadOnly="true" Border-BorderStyle="None" Font-Size="X-Small" >
                                 <Border BorderStyle="None"></Border>
                             </dx:ASPxTextBox>
                         </dx:LayoutItemNestedControlContainer>
@@ -42,7 +42,7 @@
                 <dx:LayoutItem Caption="State :" >
                     <LayoutItemNestedControlCollection>
                         <dx:LayoutItemNestedControlContainer>
-                            <dx:ASPxTextBox runat="server" ID="State" ReadOnly="true" Border-BorderStyle="None" Font-Size="Small">
+                            <dx:ASPxTextBox runat="server" ID="State" ReadOnly="true" Border-BorderStyle="None" Font-Size="X-Small">
                                 <Border BorderStyle="None"></Border>
                             </dx:ASPxTextBox>
                         </dx:LayoutItemNestedControlContainer>
@@ -52,7 +52,7 @@
                 <dx:LayoutItem Caption="Created By :" >
                     <LayoutItemNestedControlCollection>
                         <dx:LayoutItemNestedControlContainer>
-                            <dx:ASPxTextBox runat="server" ID="CreatedBy" ReadOnly="true" Border-BorderStyle="None" Font-Size="Small">
+                            <dx:ASPxTextBox runat="server" ID="CreatedBy" ReadOnly="true" Border-BorderStyle="None" Font-Size="X-Small">
                                 <Border BorderStyle="None"></Border>
                             </dx:ASPxTextBox>
                         </dx:LayoutItemNestedControlContainer>
@@ -62,7 +62,7 @@
                 <dx:LayoutItem Caption="Created On :"  >
                     <LayoutItemNestedControlCollection>
                         <dx:LayoutItemNestedControlContainer>
-                            <dx:ASPxTextBox runat="server" ID="CreatedOn" ReadOnly="true" Border-BorderStyle="None" Font-Size="Small">
+                            <dx:ASPxTextBox runat="server" ID="CreatedOn" ReadOnly="true" Border-BorderStyle="None" Font-Size="X-Small">
                                 <Border BorderStyle="None"></Border>
                             </dx:ASPxTextBox>
                         </dx:LayoutItemNestedControlContainer>
@@ -174,7 +174,7 @@
     <LayoutItemNestedControlCollection>
         <dx:LayoutItemNestedControlContainer>
             <dx:ASPxComboBox ID="ddlSubCategory" runat="server" Font-Size="X-Small">
-               <%-- <ValidationSettings RequiredField-IsRequired="true" Display="Dynamic">
+              <%--  <ValidationSettings RequiredField-IsRequired="true" Display="Dynamic">
                     <RequiredField IsRequired="True"></RequiredField>
                 </ValidationSettings>--%>
             </dx:ASPxComboBox>
