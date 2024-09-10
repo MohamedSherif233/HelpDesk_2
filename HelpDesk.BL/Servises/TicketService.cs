@@ -588,13 +588,14 @@ namespace HelpDesk.BL.Servises
 
 
 
-        public void TicketApproval(Guid ticket_ID, Guid approvedby)
+        public void TicketApproval(Guid ticket_ID, Guid approvedby, int StateID)
         {
             var existingTicket = _context.Tickets.Find(ticket_ID);
             if (existingTicket != null)
             {
                 existingTicket.Approvedby = approvedby;
                 existingTicket.ApprovedOn = DateTime.Now;
+                existingTicket.StateId = StateID;
                 _context.SaveChanges();
             }
         }
