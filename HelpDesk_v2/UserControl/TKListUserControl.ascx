@@ -69,8 +69,13 @@
                                     <dx:GridViewDataTextColumn FieldName="Modifyby"  Caption="ModifyBy" ReadOnly="true">
                                     </dx:GridViewDataTextColumn>
                                     <dx:GridViewDataTextColumn FieldName="ModifyOn"  Caption="ModifyDate" ReadOnly="true">
-                                         <PropertiesTextEdit DisplayFormatString="dd/MM/yyyy hh:mm:ss tt" />
+                                     <PropertiesTextEdit DisplayFormatString="dd/MM/yyyy hh:mm:ss tt" />
                                     </dx:GridViewDataTextColumn>
+                                    <dx:GridViewDataTextColumn FieldName="Approvedby"  Caption="Approved by" ReadOnly="true"></dx:GridViewDataTextColumn>
+                                    <dx:GridViewDataTextColumn FieldName="ApprovedOn"  Caption="Approved On" ReadOnly="true">
+                                    <PropertiesTextEdit DisplayFormatString="dd/MM/yyyy hh:mm:ss tt" />
+                                    </dx:GridViewDataTextColumn>
+
                                       <dx:GridViewDataTextColumn FieldName="AssignedUsersDisplay"  Caption="Assigned To"></dx:GridViewDataTextColumn>
 
                                   </Columns>

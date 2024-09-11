@@ -1,8 +1,10 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="TKDetailsUserControl.ascx.cs" Inherits="HelpDesk_v1.UserControl.TKDetailsUserControl" %>
 <%@ Register Assembly="DevExpress.Web.ASPxHtmlEditor.v21.2, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web.ASPxHtmlEditor" TagPrefix="dx" %>
 <%@ Register Assembly="DevExpress.XtraReports.v21.2.Web.WebForms, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.XtraReports.Web" TagPrefix="dx" %>
+
 <script src="../Content/js/sweetalert/JavaScript.js"></script>
 
+<div style="background-color: gainsboro; width: 100%">
     <dx:ASPxButton ID="bUpdateTicket" runat="server" Font-Size="XX-Small" Text="Update" Width="80" Theme="Metropolis" OnClick="bUpdateTicket_Click" >
         <Image IconID="dashboards_updatedataextract_svg_16x16">
         </Image>
@@ -17,16 +19,62 @@
         <Image IconID="outlookinspired_cancel_svg_16x16">
         </Image>
     </dx:ASPxButton>
+            <dx:ASPxButton ID="bTicketApprovalPopup" runat="server" Text="Approval"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="bTicketApprovalPopup_Click"  >
+        <Image IconID="businessobjects_bo_validation_svg_16x16">
+        </Image>
+    </dx:ASPxButton>
            <dx:ASPxButton ID="PrintTicket" runat="server" Text="Print" Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="PrintTicket_Click" CausesValidation="false">
                 <Image IconID="print_print_16x16" />
             </dx:ASPxButton>
-
-  
-</div>
-<hr style="background-color: orangered; color: orangered; height: 3px" />
+    </div>
+  <hr style="background-color: orangered; color: orangered; height: 3px" />
 <br />
 
-<div style="position: relative; width: 100%;">
+  <dx:ASPxPopupControl ID="PopupControl" runat="server" ShowOnPageLoad="false" ClientInstanceName="modal1" HeaderText="Confirmation Message" CloseOnEscape="false" CloseAction="CloseButton" ShowFooter="true" Font-Size="Small">
+        <ContentStyle Paddings-Padding="0" Paddings-PaddingTop="12">
+            <Paddings Padding="0px" PaddingTop="12px" PaddingLeft="30%" PaddingBottom="12px"></Paddings>
+        </ContentStyle>
+        <SettingsAdaptivity Mode="Always" VerticalAlign="WindowCenter" MaxWidth="30%" />
+        <ContentCollection>
+            <dx:PopupControlContentControl>
+                      <dx:ASPxLabel ID="txtConfirmationmessage" runat="server" Font-Size="Small" Font-Bold="true"
+                        Text="Do you want to approve this ticket ? " Border-BorderStyle="None"></dx:ASPxLabel>
+                
+            </dx:PopupControlContentControl>
+        </ContentCollection>
+
+
+        <FooterTemplate>
+            <dx:ASPxFormLayout runat="server" ID="footerFormLayout" Width="100%" CssClass="clearPaddings">
+                <Styles LayoutItem-CssClass="clearPaddings" LayoutGroup-CssClass="clearPaddings" />
+                <Items>
+                    <dx:LayoutGroup GroupBoxDecoration="None">
+                        <Paddings Padding="0" />
+                        <Items>
+                            <dx:LayoutItem ShowCaption="False">
+                                <LayoutItemNestedControlCollection>
+                                    <dx:LayoutItemNestedControlContainer>
+                                        <div class="buttonsContainer">
+                                            <dx:ASPxButton ID="bTicketApprovalCancelPopup" runat="server" CssClass="cancelButton" Text="Cancel" AutoPostBack="false" Width="80" Theme="Metropolis" Font-Size="XX-Small"  OnClick="bTicketApprovalCancelPopup_Click">
+                                                <ClientSideEvents Click="function(s, e) { modal1.Hide(); }" />
+                                                <Image IconID="actions_cancel_16x16"></Image>
+                                            </dx:ASPxButton>
+                                               <dx:ASPxButton ID="bTicketApproval" runat="server" Text="Approval"  Font-Size="XX-Small" Width="80" Theme="Metropolis" OnClick="bTicketApproval_Click" >
+                                                  <Image IconID="businessobjects_bo_validation_svg_16x16">
+                                               </Image>
+                                           </dx:ASPxButton>
+                                        </div>
+                                    </dx:LayoutItemNestedControlContainer>
+                                </LayoutItemNestedControlCollection>
+                            </dx:LayoutItem>
+
+                        </Items>
+                    </dx:LayoutGroup>
+                </Items>
+            </dx:ASPxFormLayout>
+        </FooterTemplate>
+    </dx:ASPxPopupControl>
+  
 <dx:ASPxPageControl ID="ASPxPageControl1" runat="server" Width="100%" Height="350px"
     CssClass="dxtcFixed dxtcAligned horizontal-center-aligned" TabAlign="Justify" ActiveTabIndex="0" EnableTabScrolling="True" Theme="Metropolis" >
     <TabStyle Paddings-PaddingLeft="50px" Paddings-PaddingRight="50px">
@@ -42,16 +90,17 @@
             </ActiveTabStyle>
             <ContentCollection>
                 <dx:ContentControl ID="ContentControl1" runat="server">
-                    <dx:ASPxFormLayout runat="server" ID="formLayout" CssClass="formLayout" Font-Size="XX-Small" Theme="Default">
+
+                         <dx:ASPxFormLayout runat="server" ID="ASPxFormLayout3" CssClass="formLayout" Font-Size="XX-Small" Theme="Default">
                         <SettingsAdaptivity AdaptivityMode="SingleColumnWindowLimit" SwitchToSingleColumnAtWindowInnerWidth="700" />
                         <Items>
-                            <dx:LayoutGroup Caption="Ticket" ColCount="3" GroupBoxDecoration="HeadingLine" UseDefaultPaddings="false" Paddings-PaddingTop="10">
-                                <Paddings PaddingTop="10px"></Paddings>
+                            <dx:LayoutGroup Caption="Ticket" ColCount="4" GroupBoxDecoration="HeadingLine" UseDefaultPaddings="false" Paddings-PaddingTop="10">
+                                <Paddings PaddingTop="0px"></Paddings>
                                 <GroupBoxStyle>
                                     <Caption Font-Bold="true" Font-Size="16" />
                                 </GroupBoxStyle>
                                 <Items>
-                                    <dx:LayoutItem Caption="Ticket NO :" Paddings-PaddingTop="20px">
+                                  <dx:LayoutItem Caption="Ticket NO :" >
                                         <LayoutItemNestedControlCollection>
                                             <dx:LayoutItemNestedControlContainer>
                                                 <dx:ASPxTextBox runat="server" ID="Ticket_NO" ReadOnly="true" Border-BorderStyle="None" Font-Size="XX-Small">
@@ -59,10 +108,9 @@
                                                 </dx:ASPxTextBox>
                                             </dx:LayoutItemNestedControlContainer>
                                         </LayoutItemNestedControlCollection>
-
-                                        <Paddings PaddingTop="20px"></Paddings>
                                     </dx:LayoutItem>
-                                    <dx:LayoutItem Caption="State :" Paddings-PaddingTop="20px">
+
+                                    <dx:LayoutItem Caption="State :" >
                                         <LayoutItemNestedControlCollection>
                                             <dx:LayoutItemNestedControlContainer>
                                                 <dx:ASPxComboBox ID="State" runat="server" Font-Size="XX-Small">
@@ -72,10 +120,9 @@
                                                 </dx:ASPxComboBox>
                                             </dx:LayoutItemNestedControlContainer>
                                         </LayoutItemNestedControlCollection>
-
-                                        <Paddings PaddingTop="20px"></Paddings>
                                     </dx:LayoutItem>
-                                    <dx:LayoutItem Caption="Created By :" Paddings-PaddingTop="20px">
+
+                                    <dx:LayoutItem Caption="Created By :" >
                                         <LayoutItemNestedControlCollection>
                                             <dx:LayoutItemNestedControlContainer>
                                                 <dx:ASPxTextBox runat="server" ID="CreatedBy" ReadOnly="true" Border-BorderStyle="None" Font-Size="XX-Small">
@@ -83,10 +130,9 @@
                                                 </dx:ASPxTextBox>
                                             </dx:LayoutItemNestedControlContainer>
                                         </LayoutItemNestedControlCollection>
-                                        <Paddings PaddingTop="20px"></Paddings>
                                         </dx:LayoutItem>
 
-                                           <dx:LayoutItem Caption="Created On :"  >
+                                    <dx:LayoutItem Caption="Created On :"  >
                                            <LayoutItemNestedControlCollection>
                                            <dx:LayoutItemNestedControlContainer>
                                            <dx:ASPxTextBox runat="server" ID="CreatedOn" ReadOnly="true" Border-BorderStyle="None" Font-Size="XX-Small" >
@@ -94,7 +140,6 @@
                                            </dx:ASPxTextBox>
                                            </dx:LayoutItemNestedControlContainer>
                                            </LayoutItemNestedControlCollection>
-                                           <Paddings PaddingTop="20px"></Paddings>
                                            </dx:LayoutItem>
 
 
@@ -120,7 +165,47 @@
                         </dx:LayoutItemNestedControlContainer>
                     </LayoutItemNestedControlCollection>
                     <Paddings PaddingTop="20px"></Paddings>
+                </dx:LayoutItem>    
+                                    
+                                    
+                    <dx:LayoutItem Caption="Approved by :"  >
+                    <LayoutItemNestedControlCollection>
+                        <dx:LayoutItemNestedControlContainer>
+                            <dx:ASPxTextBox runat="server" ID="Approvedby" ReadOnly="true" Border-BorderStyle="None" Font-Size="XX-Small">
+                                <Border BorderStyle="None"></Border>
+                            </dx:ASPxTextBox>
+                        </dx:LayoutItemNestedControlContainer>
+                    </LayoutItemNestedControlCollection>
+                    <Paddings PaddingTop="20px"></Paddings>
+                </dx:LayoutItem>  
+                                    
+                                    
+                 <dx:LayoutItem Caption="Approved On :"  >
+                    <LayoutItemNestedControlCollection>
+                        <dx:LayoutItemNestedControlContainer>
+                            <dx:ASPxTextBox runat="server" ID="ApprovedOn" ReadOnly="true" Border-BorderStyle="None" Font-Size="XX-Small">
+                                <Border BorderStyle="None"></Border>
+                            </dx:ASPxTextBox>
+                        </dx:LayoutItemNestedControlContainer>
+                    </LayoutItemNestedControlCollection>
+                    <Paddings PaddingTop="20px"></Paddings>
                 </dx:LayoutItem>
+        
+                                </Items>
+                            </dx:LayoutGroup>
+                        </Items>
+                    </dx:ASPxFormLayout>
+
+                    <dx:ASPxFormLayout runat="server" ID="formLayout" CssClass="formLayout" Font-Size="XX-Small" Theme="Default">
+                        <SettingsAdaptivity AdaptivityMode="SingleColumnWindowLimit" SwitchToSingleColumnAtWindowInnerWidth="700" />
+                        <Items>
+                            <dx:LayoutGroup Caption="" ColCount="3" GroupBoxDecoration="None" UseDefaultPaddings="false" Paddings-PaddingTop="10">
+                                <Paddings PaddingTop="0px"></Paddings>
+                                <GroupBoxStyle>
+                                    <Caption Font-Bold="true" Font-Size="16" />
+                                </GroupBoxStyle>
+                                <Items>
+
                                                 <dx:LayoutItem Caption="Requested By :" Paddings-PaddingTop="20px">
                     <LayoutItemNestedControlCollection>
                         <dx:LayoutItemNestedControlContainer>

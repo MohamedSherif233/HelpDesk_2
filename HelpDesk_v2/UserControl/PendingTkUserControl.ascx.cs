@@ -8,7 +8,7 @@ using System.Web.UI.WebControls;
 
 namespace HelpDesk_v1.UserControl
 {
-    public partial class PendingTkUserControl : System.Web.UI.UserControl
+    public partial class PendingTKUserControl : System.Web.UI.UserControl
     {
         private TicketService _ticketService;
         protected void Page_Load(object sender, EventArgs e)

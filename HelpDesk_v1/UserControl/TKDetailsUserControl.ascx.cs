@@ -261,7 +261,6 @@ namespace HelpDesk_v1.UserControl
             ddlCategory.ValueField = "CategoryId";
             ddlCategory.TextField = "CategoryName";
             ddlCategory.DataBind();
-
             //ddlCategory.Items.Insert(0, new ListEditItem("--Select Category--", 0));
         }
         protected void ddlCategory_SelectedIndexChanged(object sender, EventArgs e)
@@ -277,8 +276,7 @@ namespace HelpDesk_v1.UserControl
             ddlSubCategory.ValueField = "SubCategoryId";
             ddlSubCategory.TextField = "SubCategoryName";
             ddlSubCategory.DataBind();
-
-            ddlSubCategory.Items.Insert(0, new ListEditItem("--Select SubCategory--", 0));
+            //ddlSubCategory.Items.Insert(0, new ListEditItem("--Select SubCategory--", 0));
         }
         private int GetCategoryIdByName(string categoryName)
         {

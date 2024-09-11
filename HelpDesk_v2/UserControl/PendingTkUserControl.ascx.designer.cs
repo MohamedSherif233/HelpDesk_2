@@ -11,7 +11,7 @@ namespace HelpDesk_v1.UserControl
 {
 
 
-    public partial class PendingTkUserControl
+    public partial class PendingTKUserControl
     {
 
         /// <summary>

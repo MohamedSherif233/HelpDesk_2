@@ -42,6 +42,15 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ASPxButton bTicketCancel;
 
         /// <summary>
+        /// bTicketApprovalPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxButton bTicketApprovalPopup;
+
+        /// <summary>
         /// PrintTicket control.
         /// </summary>
         /// <remarks>
@@ -49,6 +58,24 @@ namespace HelpDesk_v1.UserControl
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxButton PrintTicket;
+
+        /// <summary>
+        /// PopupControl control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxPopupControl PopupControl;
+
+        /// <summary>
+        /// txtConfirmationmessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxLabel txtConfirmationmessage;
 
         /// <summary>
         /// ASPxPageControl1 control.
@@ -69,13 +96,13 @@ namespace HelpDesk_v1.UserControl
         protected global::DevExpress.Web.ContentControl ContentControl1;
 
         /// <summary>
-        /// formLayout control.
+        /// ASPxFormLayout3 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::DevExpress.Web.ASPxFormLayout formLayout;
+        protected global::DevExpress.Web.ASPxFormLayout ASPxFormLayout3;
 
         /// <summary>
         /// Ticket_NO control.
@@ -130,6 +157,33 @@ namespace HelpDesk_v1.UserControl
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::DevExpress.Web.ASPxTextBox ModifyOn;
+
+        /// <summary>
+        /// Approvedby control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxTextBox Approvedby;
+
+        /// <summary>
+        /// ApprovedOn control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxTextBox ApprovedOn;
+
+        /// <summary>
+        /// formLayout control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxFormLayout formLayout;
 
         /// <summary>
         /// Requestedby control.

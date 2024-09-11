@@ -21,12 +21,9 @@
                 <Image IconID="print_print_16x16" />
             </dx:ASPxButton>
 
-  
-</div>
-<hr style="background-color: orangered; color: orangered; height: 3px" />
+  <hr style="background-color: orangered; color: orangered; height: 3px" />
 <br />
 
-<div style="position: relative; width: 100%;">
 <dx:ASPxPageControl ID="ASPxPageControl1" runat="server" Width="100%" Height="350px"
     CssClass="dxtcFixed dxtcAligned horizontal-center-aligned" TabAlign="Justify" ActiveTabIndex="0" EnableTabScrolling="True" Theme="Metropolis" >
     <TabStyle Paddings-PaddingLeft="50px" Paddings-PaddingRight="50px">
@@ -46,7 +43,7 @@
                         <SettingsAdaptivity AdaptivityMode="SingleColumnWindowLimit" SwitchToSingleColumnAtWindowInnerWidth="700" />
                         <Items>
                             <dx:LayoutGroup Caption="Ticket" ColCount="3" GroupBoxDecoration="HeadingLine" UseDefaultPaddings="false" Paddings-PaddingTop="10">
-                                <Paddings PaddingTop="10px"></Paddings>
+                                <Paddings PaddingTop="0px"></Paddings>
                                 <GroupBoxStyle>
                                     <Caption Font-Bold="true" Font-Size="16" />
                                 </GroupBoxStyle>

@@ -109,6 +109,7 @@
     <Reference Include="DevExpress.SpellChecker.v21.2.Core, Version=21.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="AdminDashboard.aspx" />
     <Content Include="Content\css\Dashboard\sb-admin-2.min.css" />
     <Content Include="Content\css\styles.css" />
     <Content Include="Content\img\images.png" />
@@ -125,6 +126,7 @@
     <Content Include="CreateNewTicket.aspx" />
     <Content Include="Css\Custom.css" />
     <Content Include="Css\styles.css" />
+    <Content Include="Dashboard.aspx" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Images\back-button.svg" />
@@ -142,15 +144,19 @@
     <Content Include="Images\word.svg" />
     <Content Include="Login.aspx" />
     <Content Include="PendingTicKets.aspx" />
+    <Content Include="PendingTK.aspx" />
     <Content Include="Scripts\Script.js" />
     <Content Include="TicketDetails.aspx" />
     <Content Include="TicketList.aspx" />
+    <Content Include="TKDetails.aspx" />
+    <Content Include="TKList.aspx" />
     <Content Include="UserControl\CategoriesUserControl.ascx" />
+    <Content Include="UserControl\AdminDashboardUserControl.ascx" />
     <Content Include="UserControl\DashboardUserControl.ascx" />
     <Content Include="UserControl\NewTicketUserControl.ascx" />
     <Content Include="UserControl\NewTicketUserControl_V1.ascx" />
     <Content Include="UserControl\PendingTicKetsUserControl.ascx" />
-    <Content Include="UserControl\PendingTkUserControl.ascx" />
+    <Content Include="UserControl\PendingTKUserControl.ascx" />
     <Content Include="UserControl\TicketDetailsUserControl.ascx" />
     <Content Include="UserControl\TicketListUserControl.ascx" />
     <Content Include="UserControl\TKDetailsUserControl.ascx" />
@@ -173,12 +179,26 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdminDashboard.aspx.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminDashboard.aspx.designer.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CreateNewTicket.aspx.cs">
       <DependentUpon>CreateNewTicket.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="CreateNewTicket.aspx.designer.cs">
       <DependentUpon>CreateNewTicket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
@@ -211,6 +231,13 @@
     <Compile Include="PendingTicKets.aspx.designer.cs">
       <DependentUpon>PendingTicKets.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PendingTK.aspx.cs">
+      <DependentUpon>PendingTK.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PendingTK.aspx.designer.cs">
+      <DependentUpon>PendingTK.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Site.master.cs">
       <DependentUpon>Site.master</DependentUpon>
@@ -233,12 +260,33 @@
     <Compile Include="TicketList.aspx.designer.cs">
       <DependentUpon>TicketList.aspx</DependentUpon>
     </Compile>
+    <Compile Include="TKDetails.aspx.cs">
+      <DependentUpon>TKDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TKDetails.aspx.designer.cs">
+      <DependentUpon>TKDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TKList.aspx.cs">
+      <DependentUpon>TKList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TKList.aspx.designer.cs">
+      <DependentUpon>TKList.aspx</DependentUpon>
+    </Compile>
     <Compile Include="UserControl\CategoriesUserControl.ascx.cs">
       <DependentUpon>CategoriesUserControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="UserControl\CategoriesUserControl.ascx.designer.cs">
       <DependentUpon>CategoriesUserControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\AdminDashboardUserControl.ascx.cs">
+      <DependentUpon>AdminDashboardUserControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\AdminDashboardUserControl.ascx.designer.cs">
+      <DependentUpon>AdminDashboardUserControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControl\DashboardUserControl.ascx.cs">
       <DependentUpon>DashboardUserControl.ascx</DependentUpon>
@@ -268,12 +316,12 @@
     <Compile Include="UserControl\PendingTicKetsUserControl.ascx.designer.cs">
       <DependentUpon>PendingTicKetsUserControl.ascx</DependentUpon>
     </Compile>
-    <Compile Include="UserControl\PendingTkUserControl.ascx.cs">
-      <DependentUpon>PendingTkUserControl.ascx</DependentUpon>
+    <Compile Include="UserControl\PendingTKUserControl.ascx.cs">
+      <DependentUpon>PendingTKUserControl.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="UserControl\PendingTkUserControl.ascx.designer.cs">
-      <DependentUpon>PendingTkUserControl.ascx</DependentUpon>
+    <Compile Include="UserControl\PendingTKUserControl.ascx.designer.cs">
+      <DependentUpon>PendingTKUserControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControl\TicketDetailsUserControl.ascx.cs">
       <DependentUpon>TicketDetailsUserControl.ascx</DependentUpon>

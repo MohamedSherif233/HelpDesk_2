@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="PendingTkUserControl.ascx.cs" Inherits="HelpDesk_v1.UserControl.PendingTkUserControl" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="PendingTKUserControl.ascx.cs" Inherits="HelpDesk_v1.UserControl.PendingTKUserControl" %>
 
 
 
@@ -70,6 +70,10 @@
 
                                     </dx:GridViewDataTextColumn>
                                     <dx:GridViewDataTextColumn FieldName="ModifyOn"  Caption="ModifyDate" ReadOnly="true">
+                                           <PropertiesTextEdit DisplayFormatString="dd/MM/yyyy hh:mm:ss tt" />
+                                    </dx:GridViewDataTextColumn>
+                                            <dx:GridViewDataTextColumn FieldName="Approvedby"  Caption="Approved by" ReadOnly="true"></dx:GridViewDataTextColumn>
+                                       <dx:GridViewDataTextColumn FieldName="ApprovedOn"  Caption="Approved On" ReadOnly="true">
                                            <PropertiesTextEdit DisplayFormatString="dd/MM/yyyy hh:mm:ss tt" />
                                     </dx:GridViewDataTextColumn>
                                     <dx:GridViewDataTextColumn FieldName="AssignedUsersDisplay"  Caption="Assigned To"></dx:GridViewDataTextColumn>

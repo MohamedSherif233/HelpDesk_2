@@ -21,10 +21,8 @@ namespace HelpDesk_v2
 
                 else
                 {
-                   // Response.Redirect("~/default.aspx");
+                    // Response.Redirect("~/default.aspx");
                 }
-
-
             }
         }
 

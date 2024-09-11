@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace HelpDesk_v1.UserControl
+namespace HelpDesk_v2.UserControl
 {
 
 

@@ -1,4 +1,5 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="DashboardUserControl.ascx.cs" Inherits="HelpDesk_v1.UserControl.DashboardUserControl" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="DashboardUserControl.ascx.cs" Inherits="HelpDesk_v2.UserControl.DashboardUserControl" %>
+
 
 <link href="../Content/css/Dashboard/sb-admin-2.min.css" rel="stylesheet" />
 
@@ -206,7 +207,4 @@
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
-
-
-
 

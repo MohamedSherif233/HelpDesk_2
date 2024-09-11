@@ -353,6 +353,17 @@ namespace HelpDesk_v1.UserControl
                 ToDepartment.Text = TicketData.ToDeptTxt;
                 Priority.Text = TicketData.PriorityTxt;
                 State.Text = TicketData.StateTxt;
+
+                Approvedby.Text = TicketData.Approvedby;
+                DateTime approvedOnDate;
+                if (DateTime.TryParse(TicketData.ApprovedOn.ToString(), out approvedOnDate))
+                {
+                    ApprovedOn.Value = approvedOnDate.ToString("dd/MM/yyyy hh:mm:ss tt");
+                }
+                else
+                {
+                    ApprovedOn.Value = "N/A";
+                }
                 Subject.Text = TicketData.Subject;
                 Description.Html = TicketData.Description;
                 DescriptionTextOutput.Text = TicketData.DescriptionText;
@@ -638,7 +649,46 @@ namespace HelpDesk_v1.UserControl
             }
         }
 
-
+        protected void bTicketApprovalPopup_Click(object sender, EventArgs e)
+        {
+            PopupControl.ShowOnPageLoad = true;
+        }
+        protected void bTicketApprovalCancelPopup_Click(object sender, EventArgs e)
+        {
+            PopupControl.ShowOnPageLoad = false;
+        }
+        protected void bTicketApproval_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Guid loggedInUserId = GetLoggedInUserId();
+                Guid ticket_ID = new Guid(TicketID.Text);
+                int stateId = 0;
+                _ticketService.TicketApproval(ticket_ID, loggedInUserId, stateId);
+                PopupControl.ShowOnPageLoad = false;
+                string currentPage = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
+                string redirectUrl = $"{currentPage}?ID={ticket_ID}";
+                string script = $@"
+            <script>
+                Swal.fire({{
+                    title: 'Success!',
+                    text: ' Ticket Approved .',
+                    icon: 'success',
+                    showConfirmButton: true,
+                    timer: 2000
+                }}).then(function() {{
+                    window.location.href = '{redirectUrl}';
+                }});
+            </script>
+        ";
+                Page.ClientScript.RegisterStartupScript(this.GetType(), "SweetAlert", script, false);
+            }
+            catch (Exception ex)
+            {
+                Response.Redirect("~/Errorpage.aspx");
+                Response.Write("An error occurred: " + ex.Message);
+            }
+        }
 
         public void ReplaceDescriptionHtmlEditorToText()
 

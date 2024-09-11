@@ -156,6 +156,8 @@ namespace HelpDesk.BL.Servises
                                   from mby in mbyj.DefaultIfEmpty()
                                   join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
                                   from rby in rbyj.DefaultIfEmpty()
+                                  join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                                  from aby in abyj.DefaultIfEmpty()
                                   where t.IsDeleted != true
                                   select new
                                   {
@@ -167,6 +169,8 @@ namespace HelpDesk.BL.Servises
                                       CategoryName = c.CategoryName ?? "N/A",
                                       Modifyby = mby.FullName ?? "N/A",
                                       t.ModifyOn,
+                                      Approvedby = aby.FullName ?? "N/A",
+                                      ApprovedOn = t.ApprovedOn,
                                       SubCategoryName = supc.SubCategoryName ?? "N/A",
                                       BTxt = b.BTxt ?? "N/A",
                                       DeptTxt = dep.DeptTxt ?? "N/A",
@@ -190,6 +194,8 @@ namespace HelpDesk.BL.Servises
                 CategoryName = t.CategoryName,
                 Modifyby = t.Modifyby,
                 ModifyOn = t.ModifyOn,
+                Approvedby = t.Approvedby,
+                ApprovedOn = t.ApprovedOn,
                 SubCategoryName = t.SubCategoryName,
                 BTxt = t.BTxt,
                 DeptTxt = t.DeptTxt,
@@ -235,6 +241,8 @@ namespace HelpDesk.BL.Servises
                            from mby in mbyj.DefaultIfEmpty()
                            join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
                            from rby in rbyj.DefaultIfEmpty()
+                           join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                           from aby in abyj.DefaultIfEmpty()
                            where t.IsDeleted != true && t.StateId.HasValue && !(new[] { 2, 4, 7 }.Contains(t.StateId.Value))
                            select new
                            {
@@ -246,6 +254,8 @@ namespace HelpDesk.BL.Servises
                                CategoryName = c.CategoryName ?? "N/A",
                                Modifyby = mby.FullName ?? "N/A",
                                t.ModifyOn,
+                               Approvedby = aby.FullName ?? "N/A",
+                               ApprovedOn = t.ApprovedOn,
                                SubCategoryName = supc.SubCategoryName ?? "N/A",
                                BTxt = b.BTxt ?? "N/A",
                                DeptTxt = dep.DeptTxt ?? "N/A",
@@ -269,6 +279,8 @@ namespace HelpDesk.BL.Servises
                 CategoryName = t.CategoryName,
                 Modifyby = t.Modifyby,
                 ModifyOn = t.ModifyOn,
+                Approvedby = t.Approvedby,
+                ApprovedOn = t.ApprovedOn,
                 SubCategoryName = t.SubCategoryName,
                 BTxt = t.BTxt,
                 DeptTxt = t.DeptTxt,

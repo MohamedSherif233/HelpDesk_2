@@ -1,7 +1,12 @@
 ﻿using HelpDesk.BL.Servises;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
-namespace HelpDesk_v1.UserControl
+namespace HelpDesk_v2.UserControl
 {
     public partial class DashboardUserControl : System.Web.UI.UserControl
     {
@@ -27,60 +32,61 @@ namespace HelpDesk_v1.UserControl
         }
 
 
-        public void GetTotalTicketsCount() 
-        
+
+        public void GetTotalTicketsCount()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCount();
+            int totalTickets = dashboardService.GetTotalTicketsCountbyUserId();
             lblTotalTickets.Text = totalTickets.ToString();
-        }  
-        public void GetTotalTicketsCompleteCountCompleted() 
-        
+        }
+        public void GetTotalTicketsCompleteCountCompleted()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountCompleted();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountCompletedbyUserId();
             lblcompletedTickets.Text = totalTickets.ToString();
-        }  
-        public void GetTotalTicketsCompleteCountResolved() 
-        
+        }
+        public void GetTotalTicketsCompleteCountResolved()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountResolved();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountResolvedbyUserId();
             lblResolvedTickets.Text = totalTickets.ToString();
         }
-        public void GetTotalTicketsCompleteCountInProgress() 
-        
+        public void GetTotalTicketsCompleteCountInProgress()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountInProgress();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountInProgressbyUserId();
             lblInProgressTickets.Text = totalTickets.ToString();
-        }  
-        public void GetTotalTicketsCompleteCountOpen() 
-        
+        }
+        public void GetTotalTicketsCompleteCountOpen()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountOpen();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountOpenbyUserId();
             lblOpenTickets.Text = totalTickets.ToString();
-        } 
-        public void GetTotalTicketsCompleteCountOnhold() 
-        
+        }
+        public void GetTotalTicketsCompleteCountOnhold()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountOnhold();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountOnholdbyUserId();
             lblOnholdTickets.Text = totalTickets.ToString();
-        }  
-        public void GetTotalTicketsCompleteCountDeferred() 
-        
+        }
+        public void GetTotalTicketsCompleteCountDeferred()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountDeferred();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountDeferredbyUserId();
             lblDeferredTickets.Text = totalTickets.ToString();
-        } 
-        public void GetTotalTicketsCompleteCountCanceled() 
-        
+        }
+        public void GetTotalTicketsCompleteCountCanceled()
+
         {
             DashboardService dashboardService = new DashboardService(new HelpDesk.Db.Giza());
-            int totalTickets = dashboardService.GetTotalTicketsCompleteCountCanceled();
+            int totalTickets = dashboardService.GetTotalTicketsCompleteCountCanceledbyUserId();
             lblCanceledTickets.Text = totalTickets.ToString();
         }
     }

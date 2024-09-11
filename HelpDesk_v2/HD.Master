@@ -102,6 +102,8 @@
                         </dx:NavBarGroup>
                         <dx:NavBarGroup Text="Tickets">
                              <Items>
+                                 <dx:NavBarItem NavigateUrl="~/Dashboard.aspx" Name="Dashboard" Text="Dashboard">
+                                    </dx:NavBarItem>
                                     <dx:NavBarItem NavigateUrl="~/CreateNewTicket.aspx" Name="New Ticket" Text="New Ticket">
                                     </dx:NavBarItem>
                                        <dx:NavBarItem NavigateUrl="~/PendingTicKets.aspx" Name="Pending Tickets" Text="Pending Tickets">
@@ -110,6 +112,21 @@
                                     </dx:NavBarItem>
                                 </Items>
                         </dx:NavBarGroup>
+
+                        <%--For Admin--%>
+                       <dx:NavBarGroup Text="Admin">
+                             <Items>
+                                   <dx:NavBarItem NavigateUrl="~/AdminDashboard.aspx" Name="Dashboard" Text="Dashboard">
+                                    </dx:NavBarItem>
+                                    <dx:NavBarItem NavigateUrl="~/CreateNewTicket.aspx" Name="New Ticket" Text="New Ticket">
+                                    </dx:NavBarItem>
+                                      <dx:NavBarItem NavigateUrl="~/PendingTK.aspx" Name="Pending Tickets" Text="Pending Tickets">
+                                    </dx:NavBarItem>
+                                    <dx:NavBarItem Name="Ticket List" NavigateUrl="~/TKList.aspx" Text="Ticket List">
+                                    </dx:NavBarItem>
+                                </Items>
+                        </dx:NavBarGroup>
+
                      
                         <dx:NavBarGroup NavigateUrl="javascript:history.go(-1)" Text="Back">
                             <ItemImage IconID="navigation_home_16x16">
