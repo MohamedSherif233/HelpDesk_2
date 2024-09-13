@@ -154,17 +154,17 @@ namespace HelpDesk.BL.Servises
                            from s in sj.DefaultIfEmpty()
                            join p in _context.Priorities on t.PriorityId equals p.PriorityId into pj
                            from p in pj.DefaultIfEmpty()
-                           join cby in _context.aspnet_Users on t.Createdby equals cby.UserId into cbyj
+                           join cby in _context.UsersInfoes on t.Createdby equals cby.UserId into cbyj
                            from cby in cbyj.DefaultIfEmpty()
-                           join mby in _context.aspnet_Users on t.Modifyby equals mby.UserId into mbyj
+                           join mby in _context.UsersInfoes on t.Modifyby equals mby.UserId into mbyj
                            from mby in mbyj.DefaultIfEmpty()
-                           join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
+                           join rby in _context.UsersInfoes on t.Requestedby equals rby.UserId into rbyj
                            from rby in rbyj.DefaultIfEmpty()
-                           join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                           join aby in _context.UsersInfoes on t.Approvedby equals aby.UserId into abyj
                            from aby in abyj.DefaultIfEmpty()
                            where t.IsDeleted != true
                            let assignedUsers = (from at in _context.AssignTickets
-                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
+                                                join u in _context.UsersInfoes on at.UserId equals u.UserId
                                                 where at.Ticket_Id == t.Ticket_Id
                                                 select u.FullName).ToList()
                            select new TicketDataDTO
@@ -210,17 +210,17 @@ namespace HelpDesk.BL.Servises
                            from s in sj.DefaultIfEmpty()
                            join p in _context.Priorities on t.PriorityId equals p.PriorityId into pj
                            from p in pj.DefaultIfEmpty()
-                           join cby in _context.aspnet_Users on t.Createdby equals cby.UserId into cbyj
+                           join cby in _context.UsersInfoes on t.Createdby equals cby.UserId into cbyj
                            from cby in cbyj.DefaultIfEmpty()
-                           join mby in _context.aspnet_Users on t.Modifyby equals mby.UserId into mbyj
+                           join mby in _context.UsersInfoes on t.Modifyby equals mby.UserId into mbyj
                            from mby in mbyj.DefaultIfEmpty()
-                           join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
+                           join rby in _context.UsersInfoes on t.Requestedby equals rby.UserId into rbyj
                            from rby in rbyj.DefaultIfEmpty()
-                           join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                           join aby in _context.UsersInfoes on t.Approvedby equals aby.UserId into abyj
                            from aby in abyj.DefaultIfEmpty()
                            where t.IsDeleted != true && t.StateId.HasValue && !(new[] { 2, 4, 7 }.Contains(t.StateId.Value))
                            let assignedUsers = (from at in _context.AssignTickets
-                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
+                                                join u in _context.UsersInfoes on at.UserId equals u.UserId
                                                 where at.Ticket_Id == t.Ticket_Id
                                                 select u.FullName).ToList()
                            select new TicketDataDTO
@@ -311,17 +311,17 @@ namespace HelpDesk.BL.Servises
                            from s in sj.DefaultIfEmpty()
                            join p in _context.Priorities on t.PriorityId equals p.PriorityId into pj
                            from p in pj.DefaultIfEmpty()
-                           join cby in _context.aspnet_Users on t.Createdby equals cby.UserId into cbyj
+                           join cby in _context.UsersInfoes on t.Createdby equals cby.UserId into cbyj
                            from cby in cbyj.DefaultIfEmpty()
-                           join mby in _context.aspnet_Users on t.Modifyby equals mby.UserId into mbyj
+                           join mby in _context.UsersInfoes on t.Modifyby equals mby.UserId into mbyj
                            from mby in mbyj.DefaultIfEmpty()
-                           join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
+                           join rby in _context.UsersInfoes on t.Requestedby equals rby.UserId into rbyj
                            from rby in rbyj.DefaultIfEmpty()
-                           join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                           join aby in _context.UsersInfoes on t.Approvedby equals aby.UserId into abyj
                            from aby in abyj.DefaultIfEmpty()
                            where t.IsDeleted != true && t.Createdby == loggedInUserId
                            let assignedUsers = (from at in _context.AssignTickets
-                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
+                                                join u in _context.UsersInfoes on at.UserId equals u.UserId
                                                 where at.Ticket_Id == t.Ticket_Id
                                                 select u.FullName).ToList()
                            select new TicketDataDTO
@@ -369,17 +369,17 @@ namespace HelpDesk.BL.Servises
                            from s in sj.DefaultIfEmpty()
                            join p in _context.Priorities on t.PriorityId equals p.PriorityId into pj
                            from p in pj.DefaultIfEmpty()
-                           join cby in _context.aspnet_Users on t.Createdby equals cby.UserId into cbyj
+                           join cby in _context.UsersInfoes on t.Createdby equals cby.UserId into cbyj
                            from cby in cbyj.DefaultIfEmpty()
-                           join mby in _context.aspnet_Users on t.Modifyby equals mby.UserId into mbyj
+                           join mby in _context.UsersInfoes on t.Modifyby equals mby.UserId into mbyj
                            from mby in mbyj.DefaultIfEmpty()
-                           join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
+                           join rby in _context.UsersInfoes on t.Requestedby equals rby.UserId into rbyj
                            from rby in rbyj.DefaultIfEmpty()
-                           join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                           join aby in _context.UsersInfoes on t.Approvedby equals aby.UserId into abyj
                            from aby in abyj.DefaultIfEmpty()
                            where t.IsDeleted != true && t.StateId.HasValue && !(new[] { 2, 4, 7 }.Contains(t.StateId.Value)) && t.Createdby == loggedInUserId
                            let assignedUsers = (from at in _context.AssignTickets
-                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
+                                                join u in _context.UsersInfoes on at.UserId equals u.UserId
                                                 where at.Ticket_Id == t.Ticket_Id
                                                 select u.FullName).ToList()
                            select new TicketDataDTO
