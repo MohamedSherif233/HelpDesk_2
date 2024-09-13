@@ -16,7 +16,11 @@ namespace HelpDesk_v1
         private TicketService _ticketService;
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Giza());
+            var context = new HelpDesk.Db.Giza(); 
+            var contextGiza = new HelpDesk.Db.Membership.Con_GIZA(); 
+
+            
+            _ticketService = new TicketService(context, contextGiza);
         }
         private Guid GetLoggedInUserId()
         {

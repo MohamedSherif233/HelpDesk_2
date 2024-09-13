@@ -18,7 +18,11 @@ namespace HelpDesk_v1.UserControl
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Giza());
+            var context = new HelpDesk.Db.Giza();
+            var contextGiza = new HelpDesk.Db.Membership.Con_GIZA();
+
+            // Pass both instances to the TicketService constructor
+            _ticketService = new TicketService(context, contextGiza);
             _UploadedFileService = new UploadedFileService(new HelpDesk.Db.Giza());
             if (!UserIsAuthorized())
             {
@@ -85,17 +89,17 @@ namespace HelpDesk_v1.UserControl
 
             string username = HttpContext.Current.User.Identity.Name;
 
-            using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
+            using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
             {
                 var user = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
                 if (user != null)
                 {
-                    var roles = _ticketService.GetUsersInRoles()
+                    var roles = _ticketService.GetUsersInRolesDBGIZA()
                                               .Where(ur => ur.UserId == user.UserId)
                                               .Select(ur => ur.RoleId)
                                               .ToList();
 
-                    Guid roleIdToCheck = new Guid("b37cebad-0c75-44ea-934c-5cd8305dca43");
+                    Guid roleIdToCheck = new Guid("c70d8a2e-125b-45f9-a767-4d5e259b0551");
 
                     return roles.Contains(roleIdToCheck);
                 }
@@ -133,15 +137,15 @@ namespace HelpDesk_v1.UserControl
         private void BusinessUnitList()
         {
             BusinessUnit.DataSource = _ticketService.GetBusinessUnit();
-            BusinessUnit.TextField = "BTxt";
+            BusinessUnit.TextField = "DSC";
             BusinessUnit.ValueField = "BID";
             BusinessUnit.DataBind();
         }
         private void DepartmentList()
         {
             Department.DataSource = _ticketService.GetDepartment();
-            Department.TextField = "DeptTxt";
-            Department.ValueField = "DeptId";
+            Department.TextField = "DepartmentName";
+            Department.ValueField = "DepartmentID";
             Department.DataBind();
         }
         private void ToDepartmentList()
@@ -149,8 +153,8 @@ namespace HelpDesk_v1.UserControl
             try
             {
                 ToDepartment.DataSource = _ticketService.GetToDepartment();
-                ToDepartment.TextField = "DeptTxt";
-                ToDepartment.ValueField = "DeptId";
+                ToDepartment.TextField = "DepartmentName";
+                ToDepartment.ValueField = "DepartmentID";
                 ToDepartment.DataBind();
 
             }

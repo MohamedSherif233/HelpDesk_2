@@ -6,7 +6,7 @@ using System.Web;
 using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using HelpDesk.Db;
+using HelpDesk.Db.Membership;
 using HelpDesk.BL.Servises;
 using System.Data.SqlClient;
 
@@ -17,31 +17,46 @@ namespace HelpDesk_v1
         private TicketService _ticketService;
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Membership.Con_GIZA());
+            var context = new HelpDesk.Db.Giza(); 
+            var contextGiza = new HelpDesk.Db.Membership.Con_GIZA(); 
+
+            // Pass both instances to the TicketService constructor
+            _ticketService = new TicketService(context, contextGiza);
         }
-        //private Guid GetLoggedInUserId()
-        //{
-        //    if (HttpContext.Current.User.Identity.IsAuthenticated)
-        //    {
-        //        string username = HttpContext.Current.User.Identity.Name;
-        //        Guid userId = GetUserIdByUsername(username);
-        //        return userId;
-        //    }
-        //    else
-        //    {
-        //        return Guid.Empty;
-        //    }
-        //}
-        //private Guid GetUserIdByUsername(string username)
-        //{
-        //    using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
-        //    {
-        //        var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
-        //        return userProfile?.UserId ?? Guid.Empty;
-        //    }
-        //}
+        private Guid GetLoggedInUserId()
+        {
+            if (HttpContext.Current.User.Identity.IsAuthenticated)
+            {
+                string username = HttpContext.Current.User.Identity.Name;
+                Guid userId = GetUserIdByUsername(username);
+                return userId;
+            }
+            else
+            {
+                return Guid.Empty;
+            }
+        }
+        private Guid GetUserIdByUsername(string username)
+        {
+            using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
+            {
+                var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
+                return userProfile?.UserId ?? Guid.Empty;
+            }
+        }
         protected void btnLogin_Click(object sender, EventArgs e)
         {
+            //if (!System.Web.HttpContext.Current.User.Identity.IsAuthenticated)
+            //{
+
+            //    Response.Redirect("~/Default.aspx");
+            //}
+
+            //else
+            //{
+            //    Response.Redirect("~/login.aspx");
+            //}
+
 
             string Username = txtUsername.Text;
             string Password = txtPassword.Text;
@@ -51,18 +66,18 @@ namespace HelpDesk_v1
                 FormsAuthentication.SetAuthCookie(Username, false);
                 Session["UserName"] = Username;
                 Guid userId = GetUserIdByUsername(Username);
-                using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
+                using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
                 {
-                    var userRoles = _ticketService.GetUsersInRoles()
+                    var userRoles = _ticketService.GetUsersInRolesDBGIZA()
                         .Where(ur => ur.UserId == userId)
                         .Select(ur => ur.RoleId)
                         .ToList();
 
-                    if (userRoles.Contains(new Guid("abd08f13-90d5-4beb-a247-313855ef62a2")))
+                    if (userRoles.Contains(new Guid("b33af43a-fe47-48bb-8904-13c365a61e59")))
                     {
                         Response.Redirect("~/Default.aspx");
                     }
-                    else if (userRoles.Contains(new Guid("b37cebad-0c75-44ea-934c-5cd8305dca43")))
+                    else if (userRoles.Contains(new Guid("c70d8a2e-125b-45f9-a767-4d5e259b0551")))
                     {
                         Response.Redirect("~/DefaultAdmin.aspx");
                     }
@@ -76,10 +91,16 @@ namespace HelpDesk_v1
             {
                 lblError.Text = "Invalid username or password";
             }
+
+
+
+
+
         }
 
-
-
-
     }
+
+
+
+
 }

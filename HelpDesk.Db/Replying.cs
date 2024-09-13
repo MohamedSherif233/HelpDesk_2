@@ -23,14 +23,12 @@ namespace HelpDesk.Db
         [StringLength(1500)]
         public string Reply { get; set; }
 
-       
         public Guid? CreatedBy { get; set; }
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? CreatedDate { get; set; }
 
-     
-        public Guid?ModifyBy { get; set; }
+        public Guid? ModifyBy { get; set; }
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? ModifyDate { get; set; }

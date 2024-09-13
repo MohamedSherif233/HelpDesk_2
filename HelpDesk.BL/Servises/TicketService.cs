@@ -1,4 +1,5 @@
 ﻿using HelpDesk.Db;
+using HelpDesk.Db.Membership;
 using HelpDesk.Db.DTO;
 using System;
 using System.Collections.Generic;
@@ -14,11 +15,13 @@ namespace HelpDesk.BL.Servises
 {
     public class TicketService
     {
-        private readonly HelpDesk.Db.Giza _context;
-        public TicketService(HelpDesk.Db.Giza context   )
+        private readonly HelpDesk.Db.Giza _context; 
+        private readonly HelpDesk.Db.Membership.Con_GIZA _contextGiza;
+        public TicketService(HelpDesk.Db.Giza context  , HelpDesk.Db.Membership.Con_GIZA con_GIZA )
         {
             _context = context;
-          
+            _contextGiza = con_GIZA;
+           
         }
 
 
@@ -50,7 +53,7 @@ namespace HelpDesk.BL.Servises
         }
         public List<HelpDesk.Db.Department> GetToDepartment()
         {
-            return _context.Departments.Where(t => t.DeptId == 1).ToList();
+            return _context.Departments.Where(t => t.DepartmentID == 1).ToList();
         }
         public List<HelpDesk.Db.Priority> GetPriority()
         {
@@ -133,7 +136,6 @@ namespace HelpDesk.BL.Servises
             return tickets;
         }
 
-
         public List<HelpDesk.Db.DTO.TicketDataDTO> GetTickets()
         {
 
@@ -144,9 +146,9 @@ namespace HelpDesk.BL.Servises
                            from supc in supcj.DefaultIfEmpty()
                            join b in _context.BusinessUnits on t.BID equals b.BID into bj
                            from b in bj.DefaultIfEmpty()
-                           join dep in _context.Departments on t.DeptId equals dep.DeptId into depj
+                           join dep in _context.Departments on t.DeptId equals dep.DepartmentID into depj
                            from dep in depj.DefaultIfEmpty()
-                           join todep in _context.Departments on t.ToDeptId equals todep.DeptId into todepj
+                           join todep in _context.Departments on t.ToDeptId equals todep.DepartmentID into todepj
                            from todep in todepj.DefaultIfEmpty()
                            join s in _context.States on t.StateId equals s.StateId into sj
                            from s in sj.DefaultIfEmpty()
@@ -178,9 +180,9 @@ namespace HelpDesk.BL.Servises
                                Approvedby = aby.FullName ?? "N/A",
                                ApprovedOn = t.ApprovedOn,
                                SubCategoryName = supc.SubCategoryName ?? "N/A",
-                               BTxt = b.BTxt ?? "N/A",
-                               DeptTxt = dep.DeptTxt ?? "N/A",
-                               ToDeptTxt = todep.DeptTxt ?? "N/A",
+                               BTxt = b.DSC ?? "N/A",
+                               DeptTxt = dep.DepartmentName ?? "N/A",
+                               ToDeptTxt = todep.DepartmentName ?? "N/A",
                                PriorityTxt = p.PriorityTxt ?? "N/A",
                                StateTxt = s.StateTxt ?? "N/A",
                                StartDate = t.StartDate,
@@ -200,9 +202,9 @@ namespace HelpDesk.BL.Servises
                            from supc in supcj.DefaultIfEmpty()
                            join b in _context.BusinessUnits on t.BID equals b.BID into bj
                            from b in bj.DefaultIfEmpty()
-                           join dep in _context.Departments on t.DeptId equals dep.DeptId into depj
+                           join dep in _context.Departments on t.DeptId equals dep.DepartmentID into depj
                            from dep in depj.DefaultIfEmpty()
-                           join todep in _context.Departments on t.ToDeptId equals todep.DeptId into todepj
+                           join todep in _context.Departments on t.ToDeptId equals todep.DepartmentID into todepj
                            from todep in todepj.DefaultIfEmpty()
                            join s in _context.States on t.StateId equals s.StateId into sj
                            from s in sj.DefaultIfEmpty()
@@ -234,9 +236,9 @@ namespace HelpDesk.BL.Servises
                                Approvedby = aby.FullName ?? "N/A",
                                ApprovedOn = t.ApprovedOn,
                                SubCategoryName = supc.SubCategoryName ?? "N/A",
-                               BTxt = b.BTxt ?? "N/A",
-                               DeptTxt = dep.DeptTxt ?? "N/A",
-                               ToDeptTxt = todep.DeptTxt ?? "N/A",
+                               BTxt = b.DSC ?? "N/A",
+                               DeptTxt = dep.DepartmentName ?? "N/A",
+                               ToDeptTxt = todep.DepartmentName ?? "N/A",
                                PriorityTxt = p.PriorityTxt ?? "N/A",
                                StateTxt = s.StateTxt ?? "N/A",
                                StartDate = t.StartDate,
@@ -247,7 +249,7 @@ namespace HelpDesk.BL.Servises
 
             return tickets;
         }
-
+        
 
 
         private Guid GetLoggedInUserId()
@@ -265,27 +267,35 @@ namespace HelpDesk.BL.Servises
         }
         private Guid GetUserIdByUsername(string username)
         {
-            using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
+            using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
             {
                 var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
                 return userProfile?.UserId ?? Guid.Empty; 
             }
         }
-        public List<aspnet_UsersInRoles> GetUsersInRoles()
+        public List<HelpDesk.Db.Membership.aspnet_UsersInRoles> GetUsersInRolesDBGIZA()
+        {
+            using (var context = new Con_GIZA())
+            {
+                var query = context.Database.SqlQuery<HelpDesk.Db.Membership.aspnet_UsersInRoles>(
+                    "SELECT * FROM aspnet_UsersInRoles").ToList();
+                return query;
+            }
+        }
+        public List<HelpDesk.Db.aspnet_UsersInRoles> GetUsersInRoles()
         {
             using (var context = new Giza())
             {
-                var query = context.Database.SqlQuery<aspnet_UsersInRoles>(
+                var query = context.Database.SqlQuery<HelpDesk.Db.aspnet_UsersInRoles>(
                     "SELECT * FROM aspnet_UsersInRoles").ToList();
                 return query;
             }
         }
 
-
-        public List<HelpDesk.Db.DTO.TicketDataDTO> GetTicketsbyuserid()
+        public List<HelpDesk.Db.DTO.TicketDataDTO> GetTicketsListbyuserid()
         {
-            var loggedInUserId = GetLoggedInUserId();
 
+            var loggedInUserId = GetLoggedInUserId();
             var tickets = (from t in _context.Tickets
                            join c in _context.Categories on t.CategoryId equals c.CategoryId into cj
                            from c in cj.DefaultIfEmpty()
@@ -293,9 +303,9 @@ namespace HelpDesk.BL.Servises
                            from supc in supcj.DefaultIfEmpty()
                            join b in _context.BusinessUnits on t.BID equals b.BID into bj
                            from b in bj.DefaultIfEmpty()
-                           join dep in _context.Departments on t.DeptId equals dep.DeptId into depj
+                           join dep in _context.Departments on t.DeptId equals dep.DepartmentID into depj
                            from dep in depj.DefaultIfEmpty()
-                           join todep in _context.Departments on t.ToDeptId equals todep.DeptId into todepj
+                           join todep in _context.Departments on t.ToDeptId equals todep.DepartmentID into todepj
                            from todep in todepj.DefaultIfEmpty()
                            join s in _context.States on t.StateId equals s.StateId into sj
                            from s in sj.DefaultIfEmpty()
@@ -310,7 +320,11 @@ namespace HelpDesk.BL.Servises
                            join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
                            from aby in abyj.DefaultIfEmpty()
                            where t.IsDeleted != true && t.Createdby == loggedInUserId
-                           select new
+                           let assignedUsers = (from at in _context.AssignTickets
+                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
+                                                where at.Ticket_Id == t.Ticket_Id
+                                                select u.FullName).ToList()
+                           select new TicketDataDTO
                            {
                                Ticket_Id = t.Ticket_Id,
                                Ticket_NO = t.Ticket_NO,
@@ -323,53 +337,22 @@ namespace HelpDesk.BL.Servises
                                Approvedby = aby.FullName ?? "N/A",
                                ApprovedOn = t.ApprovedOn,
                                SubCategoryName = supc.SubCategoryName ?? "N/A",
-                               BTxt = b.BTxt ?? "N/A",
-                               DeptTxt = dep.DeptTxt ?? "N/A",
-                               ToDeptTxt = todep.DeptTxt ?? "N/A",
+                               BTxt = b.DSC ?? "N/A",
+                               DeptTxt = dep.DepartmentName ?? "N/A",
+                               ToDeptTxt = todep.DepartmentName ?? "N/A",
                                PriorityTxt = p.PriorityTxt ?? "N/A",
                                StateTxt = s.StateTxt ?? "N/A",
                                StartDate = t.StartDate,
                                DueDate = t.DueDate,
-                               Subject = t.Subject ?? "N/A",
-                               Description = t.Description ?? "N/A",
-                               Notes = t.Notes ?? "N/A",
-                               AssignedUsers = (from at in _context.AssignTickets
-                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
-                                                where at.Ticket_Id == t.Ticket_Id
-                                                select u.FullName).ToList()
+                               Subject = t.Subject,
+                               AssignedUsers = assignedUsers
                            }).ToList();
 
-            var ticketDTOs = tickets.Select(t => new TicketDataDTO
-            {
-                Ticket_Id = t.Ticket_Id,
-                Ticket_NO = t.Ticket_NO,
-                Createdby = t.Createdby,
-                Requestedby = t.Requestedby,
-                CreatedOn = t.CreatedOn,
-                CategoryName = t.CategoryName,
-                Modifyby = t.Modifyby,
-                ModifyOn = t.ModifyOn,
-                Approvedby = t.Approvedby,
-                ApprovedOn =t.ApprovedOn,
-                SubCategoryName = t.SubCategoryName,
-                BTxt = t.BTxt,
-                DeptTxt = t.DeptTxt,
-                ToDeptTxt = t.ToDeptTxt,
-                PriorityTxt = t.PriorityTxt,
-                StateTxt = t.StateTxt,
-                StartDate = t.StartDate,
-                DueDate = t.DueDate,
-                Subject = t.Subject,
-                Description = t.Description,
-                Notes = t.Notes,
-                AssignedUsers = t.AssignedUsers
-            }).ToList();
-
-            return ticketDTOs;
+            return tickets;
         }
-        public List<HelpDesk.Db.DTO.TicketDataDTO> GetPendingTicketsbyuserid()
+        public List<HelpDesk.Db.DTO.TicketDataDTO> GetPendingTicketsListbyuserid()
         {
-            var loggedInUserId = GetLoggedInUserId(); 
+            var loggedInUserId = GetLoggedInUserId();
 
             var tickets = (from t in _context.Tickets
                            join c in _context.Categories on t.CategoryId equals c.CategoryId into cj
@@ -378,9 +361,9 @@ namespace HelpDesk.BL.Servises
                            from supc in supcj.DefaultIfEmpty()
                            join b in _context.BusinessUnits on t.BID equals b.BID into bj
                            from b in bj.DefaultIfEmpty()
-                           join dep in _context.Departments on t.DeptId equals dep.DeptId into depj
+                           join dep in _context.Departments on t.DeptId equals dep.DepartmentID into depj
                            from dep in depj.DefaultIfEmpty()
-                           join todep in _context.Departments on t.ToDeptId equals todep.DeptId into todepj
+                           join todep in _context.Departments on t.ToDeptId equals todep.DepartmentID into todepj
                            from todep in todepj.DefaultIfEmpty()
                            join s in _context.States on t.StateId equals s.StateId into sj
                            from s in sj.DefaultIfEmpty()
@@ -394,85 +377,37 @@ namespace HelpDesk.BL.Servises
                            from rby in rbyj.DefaultIfEmpty()
                            join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
                            from aby in abyj.DefaultIfEmpty()
-                           where t.IsDeleted != true && t.Createdby == loggedInUserId && t.StateId.HasValue && !(new[] { 2, 4, 7 }.Contains(t.StateId.Value))
-                           select new
+                           where t.IsDeleted != true && t.StateId.HasValue && !(new[] { 2, 4, 7 }.Contains(t.StateId.Value)) && t.Createdby == loggedInUserId
+                           let assignedUsers = (from at in _context.AssignTickets
+                                                join u in _context.aspnet_Users on at.UserId equals u.UserId
+                                                where at.Ticket_Id == t.Ticket_Id
+                                                select u.FullName).ToList()
+                           select new TicketDataDTO
                            {
-                               t.Ticket_Id,
-                               t.Ticket_NO,
+                               Ticket_Id = t.Ticket_Id,
+                               Ticket_NO = t.Ticket_NO,
                                Createdby = cby.FullName ?? "N/A",
                                Requestedby = rby.FullName ?? "N/A",
-                               t.CreatedOn,
+                               CreatedOn = t.CreatedOn,
                                CategoryName = c.CategoryName ?? "N/A",
                                Modifyby = mby.FullName ?? "N/A",
-                               t.ModifyOn,
+                               ModifyOn = t.ModifyOn,
                                Approvedby = aby.FullName ?? "N/A",
                                ApprovedOn = t.ApprovedOn,
                                SubCategoryName = supc.SubCategoryName ?? "N/A",
-                               BTxt = b.BTxt ?? "N/A",
-                               DeptTxt = dep.DeptTxt ?? "N/A",
-                               ToDeptTxt = todep.DeptTxt ?? "N/A",
+                               BTxt = b.DSC ?? "N/A",
+                               DeptTxt = dep.DepartmentName ?? "N/A",
+                               ToDeptTxt = todep.DepartmentName ?? "N/A",
                                PriorityTxt = p.PriorityTxt ?? "N/A",
                                StateTxt = s.StateTxt ?? "N/A",
-                               t.StartDate,
-                               t.DueDate,
-                               t.Subject,
-                               t.Description,
-                               t.Notes
+                               StartDate = t.StartDate,
+                               DueDate = t.DueDate,
+                               Subject = t.Subject,
+                               AssignedUsers = assignedUsers
                            }).ToList();
 
-            var ticketDTOs = tickets.Select(t => new TicketDataDTO
-            {
-                Ticket_Id = t.Ticket_Id,
-                Ticket_NO = t.Ticket_NO,
-                Createdby = t.Createdby,
-                Requestedby = t.Requestedby,
-                CreatedOn = t.CreatedOn,
-                CategoryName = t.CategoryName,
-                Modifyby = t.Modifyby,
-                ModifyOn = t.ModifyOn,
-                Approvedby = t.Approvedby,
-                ApprovedOn = t.ApprovedOn,
-                SubCategoryName = t.SubCategoryName,
-                BTxt = t.BTxt,
-                DeptTxt = t.DeptTxt,
-                ToDeptTxt = t.ToDeptTxt,
-                PriorityTxt = t.PriorityTxt,
-                StateTxt = t.StateTxt,
-                StartDate = t.StartDate,
-                DueDate = t.DueDate,
-                Subject = t.Subject,
-                Description = t.Description,
-                Notes = t.Notes,
-                AssignedUsers = (from at in _context.AssignTickets
-                                 join u in _context.aspnet_Users on at.UserId equals u.UserId
-                                 where at.Ticket_Id == t.Ticket_Id
-                                 select u.FullName).ToList() ?? new List<string>()
-            }).ToList();
-
-            return ticketDTOs;
+            return tickets;
         }
-
-        //public string GenerateNextTicketNO()
-        //{
-        //    var lastTicket = _context.Tickets.OrderByDescending(l => l.CreatedOn)
-        //                                 .FirstOrDefault();
-        //    if (lastTicket != null)
-        //    {
-        //        string lastTicketNO = lastTicket.Ticket_NO;
-        //        int lastNumber;
-        //        if (int.TryParse(lastTicketNO.Split('-').Last(), out lastNumber))
-        //        {
-        //            int nextNumber = lastNumber + 1;
-        //            string nextTicketNO = $"TK-{nextNumber:D4}";
-        //            return nextTicketNO;
-        //        }
-        //    }
-        //    return "TK-0001";
-
-
-        //}
-
-
 
         public string GenerateNextTicketNO()
         {
@@ -759,9 +694,9 @@ namespace HelpDesk.BL.Servises
                           from supc in supcj.DefaultIfEmpty()
                           join b in _context.BusinessUnits on t.BID equals b.BID into bj
                           from b in bj.DefaultIfEmpty()
-                          join dep in _context.Departments on t.DeptId equals dep.DeptId into depj
+                          join dep in _context.Departments on t.DeptId equals dep.DepartmentID into depj
                           from dep in depj.DefaultIfEmpty()
-                          join todep in _context.Departments on t.ToDeptId equals todep.DeptId into todepj
+                          join todep in _context.Departments on t.ToDeptId equals todep.DepartmentID into todepj
                           from todep in todepj.DefaultIfEmpty()
                           join s in _context.States on t.StateId equals s.StateId into sj
                           from s in sj.DefaultIfEmpty()
@@ -791,9 +726,9 @@ namespace HelpDesk.BL.Servises
                               ApprovedOn = t.ApprovedOn,
                               CategoryName = c.CategoryName ?? "N/A",
                               SubCategoryName = supc.SubCategoryName ?? "N/A",
-                              BTxt = b.BTxt ?? "N/A",
-                              DeptTxt = dep.DeptTxt ?? "N/A",
-                              ToDeptTxt = todep.DeptTxt ?? "N/A",
+                              BTxt = b.DSC ?? "N/A",
+                              DeptTxt = dep.DepartmentName ?? "N/A",
+                              ToDeptTxt = todep.DepartmentName ?? "N/A",
                               PriorityTxt = p.PriorityTxt ?? "N/A",
                               StateTxt = s.StateTxt ?? "N/A",
                               Subject = t.Subject ?? "N/A",

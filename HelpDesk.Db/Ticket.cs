@@ -30,8 +30,9 @@ namespace HelpDesk.Db
 
         [StringLength(500)]
         public string Subject { get; set; }
-       
-        public string Description { get; set; }  
+
+        public string Description { get; set; }
+
         public string DescriptionText { get; set; }
 
         [StringLength(900)]
@@ -42,7 +43,6 @@ namespace HelpDesk.Db
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? DueDate { get; set; }
-
 
         public Guid? Requestedby { get; set; }
 
@@ -55,13 +55,12 @@ namespace HelpDesk.Db
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? ModifyOn { get; set; }
+
         public Guid? Approvedby { get; set; }
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? ApprovedOn { get; set; }
 
         public bool? IsDeleted { get; set; }
-
-
     }
 }

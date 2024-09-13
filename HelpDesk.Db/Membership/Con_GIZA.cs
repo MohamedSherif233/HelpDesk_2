@@ -54,6 +54,8 @@ namespace HelpDesk.Db.Membership
                 .WithMany(e => e.aspnet_Roles)
                 .Map(m => m.ToTable("aspnet_UsersInRoles").MapLeftKey("RoleId").MapRightKey("UserId"));
 
+     
+
             modelBuilder.Entity<aspnet_Users>()
                 .HasOptional(e => e.aspnet_Membership)
                 .WithRequired(e => e.aspnet_Users);

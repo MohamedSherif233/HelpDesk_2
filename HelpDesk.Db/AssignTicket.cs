@@ -18,6 +18,5 @@ namespace HelpDesk.Db
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? CreatedOn { get; set; }
-
     }
 }

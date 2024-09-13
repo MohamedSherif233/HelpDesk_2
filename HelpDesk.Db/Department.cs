@@ -6,13 +6,18 @@ namespace HelpDesk.Db
     using System.ComponentModel.DataAnnotations.Schema;
     using System.Data.Entity.Spatial;
 
-    [Table("Department")]
     public partial class Department
     {
-        [Key]
-        public int DeptId { get; set; }
+        public int DepartmentID { get; set; }
 
-        [StringLength(150)]
-        public string DeptTxt { get; set; }
+        public Guid? RoleId { get; set; }
+
+        [Required]
+        [StringLength(50)]
+        public string DepartmentName { get; set; }
+
+        public bool? RW { get; set; }
+
+        public Guid rowguid { get; set; }
     }
 }

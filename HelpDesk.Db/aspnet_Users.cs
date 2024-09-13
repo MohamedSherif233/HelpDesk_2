@@ -47,6 +47,8 @@ namespace HelpDesk.Db
 
         public virtual aspnet_Profile aspnet_Profile { get; set; }
 
+        public virtual UsersInfo UsersInfo { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<aspnet_Roles> aspnet_Roles { get; set; }
     }

@@ -13,7 +13,11 @@ namespace HelpDesk_v1.UserControl
         private TicketService _ticketService;
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Giza());
+            var context = new HelpDesk.Db.Giza();
+            var contextGiza = new HelpDesk.Db.Membership.Con_GIZA();
+
+            // Pass both instances to the TicketService constructor
+            _ticketService = new TicketService(context, contextGiza);
             if (!IsPostBack)
             {
                 if (!UserIsAuthorized())
@@ -33,18 +37,18 @@ namespace HelpDesk_v1.UserControl
 
             string username = HttpContext.Current.User.Identity.Name;
 
-            using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
+            using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
             {
                 var user = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
                 if (user != null)
                 {
-                    var roles = _ticketService.GetUsersInRoles()
+                    var roles = _ticketService.GetUsersInRolesDBGIZA()
                                               .Where(ur => ur.UserId == user.UserId)
                                               .Select(ur => ur.RoleId)
                                               .ToList();
 
-                    Guid roleIdToCheck1 = new Guid("abd08f13-90d5-4beb-a247-313855ef62a2");
-                    Guid roleIdToCheck2 = new Guid("b37cebad-0c75-44ea-934c-5cd8305dca43");
+                    Guid roleIdToCheck1 = new Guid("b33af43a-fe47-48bb-8904-13c365a61e59");
+                    Guid roleIdToCheck2 = new Guid("c70d8a2e-125b-45f9-a767-4d5e259b0551");
 
                     return roles.Contains(roleIdToCheck1) || roles.Contains(roleIdToCheck2);
                 }
@@ -56,7 +60,7 @@ namespace HelpDesk_v1.UserControl
         //-----------------------------------------------
         public void BindMainGridView()
         {
-            var data = _ticketService.GetPendingTicketsbyuserid();
+            var data = _ticketService.GetPendingTicketsListbyuserid();
             GridView.DataSource = data.ToList();
             GridView.DataBind();
         }

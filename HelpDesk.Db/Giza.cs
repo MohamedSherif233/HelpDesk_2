@@ -11,9 +11,7 @@ namespace HelpDesk.Db
             : base("name=Giza")
         {
         }
-            //public Giza(DbContextOptions<Giza> options) : base(options)
-            //{
-            //}
+
         public virtual DbSet<aspnet_Applications> aspnet_Applications { get; set; }
         public virtual DbSet<aspnet_Membership> aspnet_Membership { get; set; }
         public virtual DbSet<aspnet_Paths> aspnet_Paths { get; set; }
@@ -34,7 +32,7 @@ namespace HelpDesk.Db
         public virtual DbSet<SubCategory> SubCategories { get; set; }
         public virtual DbSet<Ticket> Tickets { get; set; }
         public virtual DbSet<UploadedFile> UploadedFiles { get; set; }
-        //public DbSet<aspnet_UsersInRoles> aspnet_UsersInRoles { get; set; }
+        public virtual DbSet<UsersInfo> UsersInfoes { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -75,6 +73,11 @@ namespace HelpDesk.Db
                 .HasOptional(e => e.aspnet_Profile)
                 .WithRequired(e => e.aspnet_Users);
 
+            modelBuilder.Entity<aspnet_Users>()
+                .HasOptional(e => e.UsersInfo)
+                .WithRequired(e => e.aspnet_Users)
+                .WillCascadeOnDelete();
+
             modelBuilder.Entity<aspnet_WebEvent_Events>()
                 .Property(e => e.EventId)
                 .IsFixedLength()
@@ -106,7 +109,5 @@ namespace HelpDesk.Db
                 .WithOptional(e => e.SubCategory2)
                 .HasForeignKey(e => e.ParentSubCategoryID);
         }
-
     }
 }
-

@@ -91,6 +91,7 @@
     <Compile Include="SubCategory.cs" />
     <Compile Include="Ticket.cs" />
     <Compile Include="UploadedFile.cs" />
+    <Compile Include="UsersInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />

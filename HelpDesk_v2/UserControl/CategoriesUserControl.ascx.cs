@@ -15,7 +15,11 @@ namespace HelpDesk_v1.UserControl
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Giza());
+            var context = new HelpDesk.Db.Giza();
+            var contextGiza = new HelpDesk.Db.Membership.Con_GIZA();
+
+            // Pass both instances to the TicketService constructor
+            _ticketService = new TicketService(context, contextGiza);
 
             CategoryList();
         }

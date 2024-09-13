@@ -15,7 +15,10 @@ namespace HelpDesk_v1.UserControl
         private UploadedFileService _UploadedFileService;
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Giza());
+            var context = new HelpDesk.Db.Giza(); 
+            var contextGiza = new HelpDesk.Db.Membership.Con_GIZA(); 
+
+            _ticketService = new TicketService(context, contextGiza);
             _UploadedFileService = new UploadedFileService(new HelpDesk.Db.Giza());
             LoadCategories();
             BusinessUnitList();
