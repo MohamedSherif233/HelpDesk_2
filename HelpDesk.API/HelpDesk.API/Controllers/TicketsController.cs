@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 
 namespace HelpDesk.API.Controllers
 {
-    [Route("[controller]")]
+    [Route("API/[controller]")]
     [ApiController]
    
     public class TicketsController : ControllerBase

@@ -116,6 +116,8 @@
                         <%--For Admin--%>
                        <dx:NavBarGroup Text="Admin">
                              <Items>
+                                      <dx:NavBarItem Name="Users" Text="Users" NavigateUrl="~/Users.aspx">
+                                    </dx:NavBarItem>
                                    <dx:NavBarItem NavigateUrl="~/AdminDashboard.aspx" Name="Dashboard" Text="Dashboard">
                                     </dx:NavBarItem>
                                     <dx:NavBarItem NavigateUrl="~/CreateNewTicket.aspx" Name="New Ticket" Text="New Ticket">

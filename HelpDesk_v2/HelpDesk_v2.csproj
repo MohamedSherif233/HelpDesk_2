@@ -166,6 +166,7 @@
     <Content Include="Site.master" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Users.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -351,23 +352,31 @@
     <Compile Include="UserControl\TKListUserControl.ascx.designer.cs">
       <DependentUpon>TKListUserControl.ascx</DependentUpon>
     </Compile>
+    <Compile Include="Users.aspx.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Users.aspx.designer.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Attachments\HelpDesk\Ticket\" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\HelpDesk.BL\HelpDesk.BL.csproj">
-      <Project>{EF4B4E88-87AF-4400-A0FF-F197B0B2DA6F}</Project>
-      <Name>HelpDesk.BL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HelpDesk.Db\HelpDesk.Db.csproj">
-      <Project>{B31370F7-07BA-4E43-9F48-5C9D8013BF4A}</Project>
-      <Name>HelpDesk.Db</Name>
-    </ProjectReference>
+    <Folder Include="Properties\PublishProfiles\" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HelpDesk.BL\HelpDesk.BL.csproj">
+      <Project>{ef4b4e88-87af-4400-a0ff-f197b0b2da6f}</Project>
+      <Name>HelpDesk.BL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HelpDesk.Db\HelpDesk.Db.csproj">
+      <Project>{b31370f7-07ba-4e43-9f48-5c9d8013bf4a}</Project>
+      <Name>HelpDesk.Db</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

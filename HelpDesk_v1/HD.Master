@@ -78,9 +78,14 @@
                                 <Items>
                                     <dx:NavBarItem NavigateUrl="~/CreateNewTicket.aspx" Name="New Ticket" Text="New Ticket">
                                     </dx:NavBarItem>
+
                                        <dx:NavBarItem NavigateUrl="~/PendingTicKets.aspx" Name="Pending Tickets" Text="Pending Tickets">
                                     </dx:NavBarItem>
+
                                     <dx:NavBarItem Name="Ticket List" NavigateUrl="~/TicketList.aspx" Text="Ticket List">
+                                    </dx:NavBarItem>  
+
+                                    <dx:NavBarItem Name="Ticket List API" NavigateUrl="~/TicketList_API.aspx" Text="Ticket List API"> 
                                     </dx:NavBarItem>
                                 </Items>
                             </dx:NavBarGroup>

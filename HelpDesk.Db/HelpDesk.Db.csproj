@@ -62,6 +62,7 @@
     <Compile Include="aspnet_Roles.cs" />
     <Compile Include="aspnet_SchemaVersions.cs" />
     <Compile Include="aspnet_Users.cs" />
+    <Compile Include="aspnet_UsersInRoles.cs" />
     <Compile Include="aspnet_WebEvent_Events.cs" />
     <Compile Include="AssignTicket.cs" />
     <Compile Include="BusinessUnit.cs" />
@@ -71,6 +72,18 @@
     <Compile Include="DTO\TicketData.cs" />
     <Compile Include="DTO\TicketReplying.cs" />
     <Compile Include="Giza.cs" />
+    <Compile Include="Membership\aspnet_Applications.cs" />
+    <Compile Include="Membership\aspnet_Membership.cs" />
+    <Compile Include="Membership\aspnet_Paths.cs" />
+    <Compile Include="Membership\aspnet_PersonalizationAllUsers.cs" />
+    <Compile Include="Membership\aspnet_PersonalizationPerUser.cs" />
+    <Compile Include="Membership\aspnet_Profile.cs" />
+    <Compile Include="Membership\aspnet_Roles.cs" />
+    <Compile Include="Membership\aspnet_SchemaVersions.cs" />
+    <Compile Include="Membership\aspnet_Users.cs" />
+    <Compile Include="Membership\aspnet_UsersInRoles.cs" />
+    <Compile Include="Membership\aspnet_WebEvent_Events.cs" />
+    <Compile Include="Membership\Con_GIZA.cs" />
     <Compile Include="Priority.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Replying.cs" />
@@ -78,12 +91,12 @@
     <Compile Include="SubCategory.cs" />
     <Compile Include="Ticket.cs" />
     <Compile Include="UploadedFile.cs" />
-    <Compile Include="aspnet_UsersInRoles.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

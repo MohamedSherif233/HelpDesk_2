@@ -8,6 +8,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using HelpDesk.Db;
 using HelpDesk.BL.Servises;
+using System.Data.SqlClient;
 
 namespace HelpDesk_v1
 {
@@ -16,31 +17,32 @@ namespace HelpDesk_v1
         private TicketService _ticketService;
         protected void Page_Load(object sender, EventArgs e)
         {
-            _ticketService = new TicketService(new HelpDesk.Db.Giza());
+            _ticketService = new TicketService(new HelpDesk.Db.Membership.Con_GIZA());
         }
-        private Guid GetLoggedInUserId()
-        {
-            if (HttpContext.Current.User.Identity.IsAuthenticated)
-            {
-                string username = HttpContext.Current.User.Identity.Name;
-                Guid userId = GetUserIdByUsername(username);
-                return userId;
-            }
-            else
-            {
-                return Guid.Empty;
-            }
-        }
-        private Guid GetUserIdByUsername(string username)
-        {
-            using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
-            {
-                var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
-                return userProfile?.UserId ?? Guid.Empty; 
-            }
-        }
+        //private Guid GetLoggedInUserId()
+        //{
+        //    if (HttpContext.Current.User.Identity.IsAuthenticated)
+        //    {
+        //        string username = HttpContext.Current.User.Identity.Name;
+        //        Guid userId = GetUserIdByUsername(username);
+        //        return userId;
+        //    }
+        //    else
+        //    {
+        //        return Guid.Empty;
+        //    }
+        //}
+        //private Guid GetUserIdByUsername(string username)
+        //{
+        //    using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
+        //    {
+        //        var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
+        //        return userProfile?.UserId ?? Guid.Empty;
+        //    }
+        //}
         protected void btnLogin_Click(object sender, EventArgs e)
         {
+
             string Username = txtUsername.Text;
             string Password = txtPassword.Text;
 
@@ -51,7 +53,7 @@ namespace HelpDesk_v1
                 Guid userId = GetUserIdByUsername(Username);
                 using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
                 {
-                    var userRoles = _ticketService.GetUsersInRoles() 
+                    var userRoles = _ticketService.GetUsersInRoles()
                         .Where(ur => ur.UserId == userId)
                         .Select(ur => ur.RoleId)
                         .ToList();
@@ -75,6 +77,9 @@ namespace HelpDesk_v1
                 lblError.Text = "Invalid username or password";
             }
         }
+
+
+
 
     }
 }

@@ -63,14 +63,14 @@
     <Compile Include="Servises\UploadedFileService.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\HelpDesk.Db\HelpDesk.Db.csproj">
       <Project>{b31370f7-07ba-4e43-9f48-5c9d8013bf4a}</Project>
       <Name>HelpDesk.Db</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config" />
-    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

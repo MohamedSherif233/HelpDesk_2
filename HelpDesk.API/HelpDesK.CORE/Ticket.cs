@@ -54,9 +54,16 @@ namespace HelpDesk.CORE
 
         [Column(TypeName = "smalldatetime")]
         public DateTime? ModifyOn { get; set; }
+        public Guid? Approvedby { get; set; }
+
+        [Column(TypeName = "smalldatetime")]
+        public DateTime? ApprovedOn { get; set; }
+
+
+
 
         public bool? IsDeleted { get; set; }
 
-
+        public ICollection<AssignTicket> AssignTickets { get; set; }
     }
 }

@@ -12,18 +12,18 @@ namespace HelpDesk_v2
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!System.Web.HttpContext.Current.User.Identity.IsAuthenticated)
-            {
-                Response.Redirect("~/login.aspx");
-            }
+            //if (!System.Web.HttpContext.Current.User.Identity.IsAuthenticated)
+            //{
+            //    Response.Redirect("~/login.aspx");
+            //}
 
-            else
-            {
-                if (Roles.IsUserInRole("Admin"))
-                {
-                    Response.Redirect("~/default_Admin.aspx");
-                }
-            }
+            //else
+            //{
+            //    if (Roles.IsUserInRole("Admin"))
+            //    {
+            //        Response.Redirect("~/default_Admin.aspx");
+            //    }
+            //}
         }
     }
 }

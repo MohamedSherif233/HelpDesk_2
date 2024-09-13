@@ -58,6 +58,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Drawing" />
@@ -142,6 +143,7 @@
     <Content Include="test.aspx" />
     <Content Include="TicketDetails.aspx" />
     <Content Include="TicketList.aspx" />
+    <Content Include="TicketList_API.aspx" />
     <Content Include="TKDetails.aspx" />
     <Content Include="TKList.aspx" />
     <Content Include="UserControl\CategoriesUserControl.ascx" />
@@ -305,6 +307,13 @@
     </Compile>
     <Compile Include="TicketList.aspx.designer.cs">
       <DependentUpon>TicketList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TicketList_API.aspx.cs">
+      <DependentUpon>TicketList_API.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TicketList_API.aspx.designer.cs">
+      <DependentUpon>TicketList_API.aspx</DependentUpon>
     </Compile>
     <Compile Include="TKDetails.aspx.cs">
       <DependentUpon>TKDetails.aspx</DependentUpon>
