@@ -34,7 +34,7 @@ namespace HelpDesk.BL.Servises
         }
         private Guid GetUserIdByUsername(string username)
         {
-            using (HelpDesk.Db.Giza context = new HelpDesk.Db.Giza())
+            using (HelpDesk.Db.Membership.Con_GIZA context = new HelpDesk.Db.Membership.Con_GIZA())
             {
                 var userProfile = context.aspnet_Users.FirstOrDefault(u => u.UserName == username);
                 return userProfile?.UserId ?? Guid.Empty;

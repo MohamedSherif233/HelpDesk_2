@@ -702,13 +702,13 @@ namespace HelpDesk.BL.Servises
                           from s in sj.DefaultIfEmpty()
                           join p in _context.Priorities on t.PriorityId equals p.PriorityId into pj
                           from p in pj.DefaultIfEmpty()
-                          join cby in _context.aspnet_Users on t.Createdby equals cby.UserId into cbyj
+                          join cby in _context.UsersInfoes on t.Createdby equals cby.UserId into cbyj
                           from cby in cbyj.DefaultIfEmpty()
-                          join rby in _context.aspnet_Users on t.Requestedby equals rby.UserId into rbyj
+                          join rby in _context.UsersInfoes on t.Requestedby equals rby.UserId into rbyj
                           from rby in rbyj.DefaultIfEmpty()
-                          join mby in _context.aspnet_Users on t.Modifyby equals mby.UserId into mbyj
+                          join mby in _context.UsersInfoes on t.Modifyby equals mby.UserId into mbyj
                           from mby in mbyj.DefaultIfEmpty()  
-                          join aby in _context.aspnet_Users on t.Approvedby equals aby.UserId into abyj
+                          join aby in _context.UsersInfoes on t.Approvedby equals aby.UserId into abyj
                           from aby in abyj.DefaultIfEmpty()
                           where t.Ticket_Id == id
                           select new TicketDataDTO
@@ -745,7 +745,7 @@ namespace HelpDesk.BL.Servises
             var replying = (from ticketreplying in _context.Replyings
                             join ticket in _context.Tickets
                             on ticketreplying.Ticket_ID equals ticket.Ticket_Id
-                            join user in _context.aspnet_Users on ticketreplying.CreatedBy equals user.UserId
+                            join user in _context.UsersInfoes on ticketreplying.CreatedBy equals user.UserId
                             where ticketreplying.Ticket_ID == ticketID
                             select new HelpDesk.Db.DTO.TicketReplyingDTO
                             {
