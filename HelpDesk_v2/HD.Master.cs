@@ -12,18 +12,18 @@ namespace HelpDesk_v2
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            //if (!IsPostBack)
-            //{
-            //    if (!System.Web.HttpContext.Current.User.Identity.IsAuthenticated)
-            //    {
-            //        Response.Redirect("~/login.aspx");
-            //    }
+            if (!IsPostBack)
+            {
+                if (!System.Web.HttpContext.Current.User.Identity.IsAuthenticated)
+                {
+                    Response.Redirect("~/login.aspx");
+                }
 
-            //    else
-            //    {
-            //        // Response.Redirect("~/default.aspx");
-            //    }
-            //}
+                else
+                {
+                    // Response.Redirect("~/default.aspx");
+                }
+            }
         }
 
         protected void LoginStatus1_LoggedOut(object sender, EventArgs e)

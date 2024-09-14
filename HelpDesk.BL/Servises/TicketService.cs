@@ -104,16 +104,14 @@ namespace HelpDesk.BL.Servises
         {
             return _context.aspnet_Users.ToList();
         }
-        public List<HelpDesk.Db.aspnet_Users> GetUsersAdmin()
+        public List<HelpDesk.Db.Membership.aspnet_Users> GetUsersAdmin()
         {
-            var adminRoleId = new Guid("b37cebad-0c75-44ea-934c-5cd8305dca43");
+            var adminRoleId = new Guid("c70d8a2e-125b-45f9-a767-4d5e259b0551");
 
-            return _context.aspnet_Users
+            return _contextGiza.aspnet_Users
                 .Where(u => u.aspnet_Roles.Any(r => r.RoleName == "admin" || r.RoleId == adminRoleId))
                 .ToList();
         }
-
-
         public List<HelpDesk.Db.aspnet_Roles> GetRoles()
         {
             return _context.aspnet_Roles.ToList();
@@ -126,7 +124,7 @@ namespace HelpDesk.BL.Servises
             var tickets = (from assignTicket in _context.AssignTickets
                            join ticket in _context.Tickets
                            on assignTicket.Ticket_Id equals ticket.Ticket_Id
-                           join user in _context.aspnet_Users on assignTicket.UserId equals user.UserId
+                           join user in _context.UsersInfoes on assignTicket.UserId equals user.UserId
                            where assignTicket.Ticket_Id == ticketId
                            select new HelpDesk.Db.DTO.AssignTicketDTO
                            {

@@ -197,7 +197,7 @@ namespace HelpDesk_v1.UserControl
         private void BindComboBox()
         {
             AssignComboBox.DataSource = _ticketService.GetUsersAdmin();
-            AssignComboBox.TextField = "FullName";
+            AssignComboBox.TextField = "UserName";
             AssignComboBox.ValueField = "UserId";
             AssignComboBox.DataBind();
         }

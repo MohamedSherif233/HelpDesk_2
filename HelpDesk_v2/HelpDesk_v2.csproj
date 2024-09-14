@@ -154,7 +154,6 @@
     <Content Include="UserControl\AdminDashboardUserControl.ascx" />
     <Content Include="UserControl\DashboardUserControl.ascx" />
     <Content Include="UserControl\NewTicketUserControl.ascx" />
-    <Content Include="UserControl\NewTicketUserControl_V1.ascx" />
     <Content Include="UserControl\PendingTicKetsUserControl.ascx" />
     <Content Include="UserControl\PendingTKUserControl.ascx" />
     <Content Include="UserControl\TicketDetailsUserControl.ascx" />
@@ -302,13 +301,6 @@
     </Compile>
     <Compile Include="UserControl\NewTicketUserControl.ascx.designer.cs">
       <DependentUpon>NewTicketUserControl.ascx</DependentUpon>
-    </Compile>
-    <Compile Include="UserControl\NewTicketUserControl_V1.ascx.cs">
-      <DependentUpon>NewTicketUserControl_V1.ascx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="UserControl\NewTicketUserControl_V1.ascx.designer.cs">
-      <DependentUpon>NewTicketUserControl_V1.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControl\PendingTicKetsUserControl.ascx.cs">
       <DependentUpon>PendingTicKetsUserControl.ascx</DependentUpon>
