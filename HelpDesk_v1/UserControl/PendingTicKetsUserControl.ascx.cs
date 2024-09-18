@@ -59,7 +59,7 @@ namespace HelpDesk_v1.UserControl
         //-----------------------------------------------
         public void BindMainGridView()
         {
-            var data = _ticketService.GetPendingTicketsbyuserid();
+            var data = _ticketService.GetPendingTicketsListbyuserid();
             GridView.DataSource = data.ToList();
             GridView.DataBind();
         }

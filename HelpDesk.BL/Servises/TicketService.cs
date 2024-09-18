@@ -100,9 +100,9 @@ namespace HelpDesk.BL.Servises
         {
             return _context.States.ToList();
         }
-        public List<HelpDesk.Db.aspnet_Users> GetUsers()
+        public List<HelpDesk.Db.UsersInfo> GetUsers()
         {
-            return _context.aspnet_Users.ToList();
+            return _context.UsersInfoes.ToList();
         }
         public List<HelpDesk.Db.Membership.aspnet_Users> GetUsersAdmin()
         {
