@@ -40,11 +40,34 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.4.3\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.3\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.2.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -64,14 +87,41 @@
     <Compile Include="aspnet_Users.cs" />
     <Compile Include="aspnet_UsersInRoles.cs" />
     <Compile Include="aspnet_WebEvent_Events.cs" />
+    <Compile Include="AssignRequest.cs" />
     <Compile Include="AssignTicket.cs" />
     <Compile Include="BusinessUnit.cs" />
+    <Compile Include="CalendarTable.cs" />
     <Compile Include="Category.cs" />
     <Compile Include="Department.cs" />
+    <Compile Include="DTO\AssignRequestDTO.cs" />
     <Compile Include="DTO\AssignTicket.cs" />
+    <Compile Include="DTO\GetKPIsReportDTO.cs" />
+    <Compile Include="DTO\KPIsDTO.cs" />
+    <Compile Include="DTO\KPIWithDetailsDTO.cs" />
+    <Compile Include="DTO\RequestDataDTO.cs" />
+    <Compile Include="DTO\RequestDetailsDTO.cs" />
+    <Compile Include="DTO\RequestTypeDTO.cs" />
+    <Compile Include="DTO\TicketAuditDTO.cs" />
     <Compile Include="DTO\TicketData.cs" />
+    <Compile Include="DTO\TicketLogDTO.cs" />
     <Compile Include="DTO\TicketReplying.cs" />
+    <Compile Include="DTO\TicketTrackingReportDTO.cs" />
+    <Compile Include="DTO\WorkHourReportDTO.cs" />
     <Compile Include="Giza.cs" />
+    <Compile Include="Holidays.cs" />
+    <Compile Include="InvolvedParties.cs" />
+    <Compile Include="IssueTypes.cs" />
+    <Compile Include="KPIs.cs" />
+    <Compile Include="KPIsTarget.cs" />
+    <Compile Include="KPI.cs" />
+    <Compile Include="KPIsWeight.cs" />
+    <Compile Include="Notification.cs" />
+    <Compile Include="Ratings.cs" />
+    <Compile Include="ReopenTicket.cs" />
+    <Compile Include="Request.cs" />
+    <Compile Include="RequestDetails.cs" />
+    <Compile Include="RequestType.cs" />
+    <Compile Include="ScheduleTime.cs" />
     <Compile Include="Membership\aspnet_Applications.cs" />
     <Compile Include="Membership\aspnet_Membership.cs" />
     <Compile Include="Membership\aspnet_Paths.cs" />
@@ -90,6 +140,8 @@
     <Compile Include="State.cs" />
     <Compile Include="SubCategory.cs" />
     <Compile Include="Ticket.cs" />
+    <Compile Include="TicketAudit.cs" />
+    <Compile Include="TicketsResolutionPerformance_Report.cs" />
     <Compile Include="UploadedFile.cs" />
     <Compile Include="UsersInfo.cs" />
   </ItemGroup>
@@ -97,7 +149,9 @@
     <None Include="App.Config" />
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

@@ -1,7 +1,4 @@
-using System;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity;
-using System.Linq;
+﻿using System.Data.Entity;
 
 namespace HelpDesk.Db.Membership
 {
@@ -22,6 +19,9 @@ namespace HelpDesk.Db.Membership
         public virtual DbSet<aspnet_SchemaVersions> aspnet_SchemaVersions { get; set; }
         public virtual DbSet<aspnet_Users> aspnet_Users { get; set; }
         public virtual DbSet<aspnet_WebEvent_Events> aspnet_WebEvent_Events { get; set; }
+        public virtual DbSet<Department> Departments { get; set; }
+        public virtual DbSet<UsersInfo> UsersInfoes { get; set; }
+        public virtual DbSet<BusinessUnit> BusinessUnits { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -54,8 +54,6 @@ namespace HelpDesk.Db.Membership
                 .WithMany(e => e.aspnet_Roles)
                 .Map(m => m.ToTable("aspnet_UsersInRoles").MapLeftKey("RoleId").MapRightKey("UserId"));
 
-     
-
             modelBuilder.Entity<aspnet_Users>()
                 .HasOptional(e => e.aspnet_Membership)
                 .WithRequired(e => e.aspnet_Users);
@@ -76,6 +74,11 @@ namespace HelpDesk.Db.Membership
             modelBuilder.Entity<aspnet_WebEvent_Events>()
                 .Property(e => e.EventOccurrence)
                 .HasPrecision(19, 0);
+
+            base.OnModelCreating(modelBuilder);
+
+            // تجاهل النوع الموجود في Db (HelpDesk.Db.aspnet_Users)
+            modelBuilder.Ignore<HelpDesk.Db.aspnet_Users>();
         }
     }
 }

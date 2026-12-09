@@ -1,1 +1,0 @@
-<%@ Application Codebehind="Global.asax.cs" Inherits="HelpDesk_v1.Global_asax" Language="C#" %>

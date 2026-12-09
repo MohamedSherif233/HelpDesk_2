@@ -1,0 +1,890 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6872F35D-B1CD-4A2F-B3DC-C3D3A02C73DF}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HelpDesk_v3</RootNamespace>
+    <AssemblyName>HelpDesk_v3</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v21.1.Core, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v21.1.Core, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Spreadsheet.v21.1.Core, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v21.1.UI, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.ASPxHtmlEditor.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.ASPxSpreadsheet.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.ASPxThemes.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.Resources.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Web.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Spreadsheet.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v21.1.Web, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraSpreadsheet.v21.1, Version=21.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AccessDenied.aspx" />
+    <Content Include="AdminDashboard.aspx" />
+    <Content Include="CategorieList.aspx" />
+    <Content Include="Categories.aspx" />
+    <Content Include="CategoriesList.aspx" />
+    <Content Include="Content\css\Dashboard\sb-admin-2.min.css" />
+    <Content Include="Content\css\styles.css" />
+    <Content Include="Content\img\burger-menu.svg.png" />
+    <Content Include="Content\img\images.png" />
+    <Content Include="Content\img\logo.png" />
+    <Content Include="Content\img\logo2.png" />
+    <Content Include="Content\js\Dashboard\bootstrap.bundle.min.js" />
+    <Content Include="Content\js\Dashboard\chart-area-demo.js" />
+    <Content Include="Content\js\Dashboard\chart-pie-demo.js" />
+    <Content Include="Content\js\Dashboard\Chart.min.js" />
+    <Content Include="Content\js\Dashboard\jquery.easing.min.js" />
+    <Content Include="Content\js\Dashboard\jquery.min.js" />
+    <Content Include="Content\js\Dashboard\sb-admin-2.min.js" />
+    <Content Include="Content\js\Notifications\Notifications.js" />
+    <Content Include="Content\js\sweetalert\JavaScript.js" />
+    <Content Include="Content\Site.css" />
+    <Content Include="CreateNewTicket.aspx" />
+    <Content Include="CreateNewTK.aspx" />
+    <Content Include="Css\AlertMessages.css" />
+    <Content Include="Css\Custom.css" />
+    <Content Include="Css\Notifications.css" />
+    <Content Include="Css\styles.css" />
+    <Content Include="Dashboard.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="DefaultAdmin.aspx" />
+    <Content Include="Errorpage.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Holidays.aspx" />
+    <Content Include="IssueTypes.aspx" />
+    <Content Include="KPIs.aspx" />
+    <Content Include="KPIsReport.aspx" />
+    <Content Include="KPI_List.aspx" />
+    <Content Include="Login.aspx" />
+    <Content Include="NewREQ.aspx" />
+    <Content Include="NewRequest.aspx" />
+    <Content Include="NewUser.aspx" />
+    <Content Include="PendingREQ.aspx" />
+    <Content Include="PendingRequest.aspx" />
+    <Content Include="PendingTickets.aspx" />
+    <Content Include="PendingTK.aspx" />
+    <Content Include="PrintRequest.aspx" />
+    <Content Include="PrintTicket.aspx" />
+    <Content Include="Priority.aspx" />
+    <Content Include="REQList.aspx" />
+    <Content Include="RequestDetails.aspx" />
+    <Content Include="REQInvolvedParties.aspx" />
+    <Content Include="RequestInvolvedParties.aspx" />
+    <Content Include="RequestList.aspx" />
+    <Content Include="RequestType.aspx" />
+    <Content Include="Scripts\jquery-1.6.4.js" />
+    <Content Include="Scripts\jquery-1.6.4.min.js" />
+    <Content Include="OpenFile.ashx" />
+    <Content Include="HDAdmin.Master" />
+    <Content Include="UserControl\HolidaysUC.ascx" />
+    <Content Include="UserControl\PriorityUC.ascx" />
+    <Content Include="WHBTR_Report.aspx" />
+    <None Include="Properties\PublishProfiles\IISProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\IISProfile1.pubxml" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Scripts\Script.js" />
+    <None Include="packages.config" />
+    <None Include="Scripts\jquery-1.6.4-vsdoc.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SelectTicketCategory.aspx" />
+    <Content Include="SelectTKCategory.aspx" />
+    <Content Include="Site.master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="TicketDetails.aspx" />
+    <Content Include="TicketFollowUp.aspx" />
+    <Content Include="TicketList.aspx" />
+    <Content Include="TicketsDraft.aspx" />
+    <Content Include="TicketsResolutionPerformance.aspx" />
+    <Content Include="TKDetails.aspx" />
+    <Content Include="TKFollowUp.aspx" />
+    <Content Include="TKList.aspx" />
+    <Content Include="UserControl\AdminDashboardUC.ascx" />
+    <Content Include="UserControl\CategoriesListUC.ascx" />
+    <Content Include="UserControl\CategoriesUC.ascx" />
+    <Content Include="UserControl\CreateNewTicketUC.ascx" />
+    <Content Include="UserControl\CreateNewTKUC.ascx" />
+    <Content Include="UserControl\DashboardUC.ascx" />
+    <Content Include="UserControl\IssueTypesUC.ascx" />
+    <Content Include="UserControl\KPIsListUC.ascx" />
+    <Content Include="UserControl\KPIsUC.ascx" />
+    <Content Include="UserControl\KPIsReportUC.ascx" />
+    <Content Include="UserControl\NewREQUC.ascx" />
+    <Content Include="UserControl\NewRequestUC.ascx" />
+    <Content Include="UserControl\PendingREQUC.ascx" />
+    <Content Include="UserControl\PendingRequestUC.ascx" />
+    <Content Include="UserControl\PendingTicketsUC.ascx" />
+    <Content Include="UserControl\PendingTKUC.ascx" />
+    <Content Include="RDetails.aspx" />
+    <Content Include="UserControl\ReqDetailsUC.ascx" />
+    <Content Include="UserControl\REQInvolvedPartiesUC.ascx" />
+    <Content Include="UserControl\REQListUC.ascx" />
+    <Content Include="UserControl\RequestDetailsUC.ascx" />
+    <Content Include="UserControl\RequestInvolvedPartiesUC.ascx" />
+    <Content Include="UserControl\RequestListUC.ascx" />
+    <Content Include="UserControl\RequestTypeUC.ascx" />
+    <Content Include="UserControl\SelectTicketCategoryUC.ascx" />
+    <Content Include="UserControl\SelectTKCategoryUC.ascx" />
+    <Content Include="UserControl\TicketDetailsUC.ascx" />
+    <Content Include="UserControl\TicketFollowUpUC.ascx" />
+    <Content Include="UserControl\TicketListUC.ascx" />
+    <Content Include="UserControl\TicketsDraftUC.ascx" />
+    <Content Include="UserControl\TicketsResolutionPerformanceUC.ascx" />
+    <Content Include="UserControl\TKDetailsUC.ascx" />
+    <Content Include="UserControl\TKFollowUpUC.ascx" />
+    <Content Include="UserControl\TKListUC.ascx" />
+    <Content Include="UserControl\WHBTR_ReportUC.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="HelpDesk.Master" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessDenied.aspx.cs">
+      <DependentUpon>AccessDenied.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessDenied.aspx.designer.cs">
+      <DependentUpon>AccessDenied.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminDashboard.aspx.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminDashboard.aspx.designer.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CategorieList.aspx.cs">
+      <DependentUpon>CategorieList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CategorieList.aspx.designer.cs">
+      <DependentUpon>CategorieList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Categories.aspx.cs">
+      <DependentUpon>Categories.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Categories.aspx.designer.cs">
+      <DependentUpon>Categories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CategoriesList.aspx.cs">
+      <DependentUpon>CategoriesList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CategoriesList.aspx.designer.cs">
+      <DependentUpon>CategoriesList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CreateNewTicket.aspx.cs">
+      <DependentUpon>CreateNewTicket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CreateNewTicket.aspx.designer.cs">
+      <DependentUpon>CreateNewTicket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CreateNewTK.aspx.cs">
+      <DependentUpon>CreateNewTK.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CreateNewTK.aspx.designer.cs">
+      <DependentUpon>CreateNewTK.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DefaultAdmin.aspx.cs">
+      <DependentUpon>DefaultAdmin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DefaultAdmin.aspx.designer.cs">
+      <DependentUpon>DefaultAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DevExpress\Web\GridViewFooterCellDisplayTextEventArgs.cs" />
+    <Compile Include="Errorpage.aspx.cs">
+      <DependentUpon>Errorpage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Errorpage.aspx.designer.cs">
+      <DependentUpon>Errorpage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="HDAdmin.Master.cs">
+      <DependentUpon>HDAdmin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HDAdmin.Master.designer.cs">
+      <DependentUpon>HDAdmin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="HelpDesk.Master.cs">
+      <DependentUpon>HelpDesk.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HelpDesk.Master.designer.cs">
+      <DependentUpon>HelpDesk.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Holidays.aspx.cs">
+      <DependentUpon>Holidays.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Holidays.aspx.designer.cs">
+      <DependentUpon>Holidays.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IssueTypes.aspx.cs">
+      <DependentUpon>IssueTypes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="IssueTypes.aspx.designer.cs">
+      <DependentUpon>IssueTypes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="KPIs.aspx.cs">
+      <DependentUpon>KPIs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="KPIs.aspx.designer.cs">
+      <DependentUpon>KPIs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="KPIsReport.aspx.cs">
+      <DependentUpon>KPIsReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="KPIsReport.aspx.designer.cs">
+      <DependentUpon>KPIsReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="KPI_List.aspx.cs">
+      <DependentUpon>KPI_List.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="KPI_List.aspx.designer.cs">
+      <DependentUpon>KPI_List.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NewREQ.aspx.cs">
+      <DependentUpon>NewREQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NewREQ.aspx.designer.cs">
+      <DependentUpon>NewREQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NewRequest.aspx.cs">
+      <DependentUpon>NewRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NewRequest.aspx.designer.cs">
+      <DependentUpon>NewRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NewUser.aspx.cs">
+      <DependentUpon>NewUser.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NewUser.aspx.designer.cs">
+      <DependentUpon>NewUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OpenFile.ashx.cs">
+      <DependentUpon>OpenFile.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="PendingREQ.aspx.cs">
+      <DependentUpon>PendingREQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PendingREQ.aspx.designer.cs">
+      <DependentUpon>PendingREQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PendingRequest.aspx.cs">
+      <DependentUpon>PendingRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PendingRequest.aspx.designer.cs">
+      <DependentUpon>PendingRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PendingTickets.aspx.cs">
+      <DependentUpon>PendingTickets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PendingTickets.aspx.designer.cs">
+      <DependentUpon>PendingTickets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PendingTK.aspx.cs">
+      <DependentUpon>PendingTK.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PendingTK.aspx.designer.cs">
+      <DependentUpon>PendingTK.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PrintRequest.aspx.cs">
+      <DependentUpon>PrintRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PrintRequest.aspx.designer.cs">
+      <DependentUpon>PrintRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PrintTicket.aspx.cs">
+      <DependentUpon>PrintTicket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PrintTicket.aspx.designer.cs">
+      <DependentUpon>PrintTicket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Priority.aspx.cs">
+      <DependentUpon>Priority.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Priority.aspx.designer.cs">
+      <DependentUpon>Priority.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="REQList.aspx.cs">
+      <DependentUpon>REQList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="REQList.aspx.designer.cs">
+      <DependentUpon>REQList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RequestDetails.aspx.cs">
+      <DependentUpon>RequestDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RequestDetails.aspx.designer.cs">
+      <DependentUpon>RequestDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="REQInvolvedParties.aspx.cs">
+      <DependentUpon>REQInvolvedParties.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="REQInvolvedParties.aspx.designer.cs">
+      <DependentUpon>REQInvolvedParties.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RequestInvolvedParties.aspx.cs">
+      <DependentUpon>RequestInvolvedParties.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RequestInvolvedParties.aspx.designer.cs">
+      <DependentUpon>RequestInvolvedParties.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RequestList.aspx.cs">
+      <DependentUpon>RequestList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RequestList.aspx.designer.cs">
+      <DependentUpon>RequestList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RequestType.aspx.cs">
+      <DependentUpon>RequestType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RequestType.aspx.designer.cs">
+      <DependentUpon>RequestType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SelectTicketCategory.aspx.cs">
+      <DependentUpon>SelectTicketCategory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SelectTicketCategory.aspx.designer.cs">
+      <DependentUpon>SelectTicketCategory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SelectTKCategory.aspx.cs">
+      <DependentUpon>SelectTKCategory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SelectTKCategory.aspx.designer.cs">
+      <DependentUpon>SelectTKCategory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site.master.cs">
+      <DependentUpon>Site.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.master.designer.cs">
+      <DependentUpon>Site.master</DependentUpon>
+    </Compile>
+    <Compile Include="TicketDetails.aspx.cs">
+      <DependentUpon>TicketDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TicketDetails.aspx.designer.cs">
+      <DependentUpon>TicketDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TicketFollowUp.aspx.cs">
+      <DependentUpon>TicketFollowUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TicketFollowUp.aspx.designer.cs">
+      <DependentUpon>TicketFollowUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TicketList.aspx.cs">
+      <DependentUpon>TicketList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TicketList.aspx.designer.cs">
+      <DependentUpon>TicketList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TicketsDraft.aspx.cs">
+      <DependentUpon>TicketsDraft.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TicketsDraft.aspx.designer.cs">
+      <DependentUpon>TicketsDraft.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TicketsResolutionPerformance.aspx.cs">
+      <DependentUpon>TicketsResolutionPerformance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TicketsResolutionPerformance.aspx.designer.cs">
+      <DependentUpon>TicketsResolutionPerformance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TKDetails.aspx.cs">
+      <DependentUpon>TKDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TKDetails.aspx.designer.cs">
+      <DependentUpon>TKDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TKFollowUp.aspx.cs">
+      <DependentUpon>TKFollowUp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TKFollowUp.aspx.designer.cs">
+      <DependentUpon>TKFollowUp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TKList.aspx.cs">
+      <DependentUpon>TKList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TKList.aspx.designer.cs">
+      <DependentUpon>TKList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\AdminDashboardUC.ascx.cs">
+      <DependentUpon>AdminDashboardUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\AdminDashboardUC.ascx.designer.cs">
+      <DependentUpon>AdminDashboardUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\CategoriesListUC.ascx.cs">
+      <DependentUpon>CategoriesListUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\CategoriesListUC.ascx.designer.cs">
+      <DependentUpon>CategoriesListUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\CategoriesUC.ascx.cs">
+      <DependentUpon>CategoriesUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\CategoriesUC.ascx.designer.cs">
+      <DependentUpon>CategoriesUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\CreateNewTicketUC.ascx.cs">
+      <DependentUpon>CreateNewTicketUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\CreateNewTicketUC.ascx.designer.cs">
+      <DependentUpon>CreateNewTicketUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\CreateNewTKUC.ascx.cs">
+      <DependentUpon>CreateNewTKUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\CreateNewTKUC.ascx.designer.cs">
+      <DependentUpon>CreateNewTKUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\DashboardUC.ascx.cs">
+      <DependentUpon>DashboardUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\DashboardUC.ascx.designer.cs">
+      <DependentUpon>DashboardUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\HolidaysUC.ascx.cs">
+      <DependentUpon>HolidaysUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\HolidaysUC.ascx.designer.cs">
+      <DependentUpon>HolidaysUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\IssueTypesUC.ascx.cs">
+      <DependentUpon>IssueTypesUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\IssueTypesUC.ascx.designer.cs">
+      <DependentUpon>IssueTypesUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\KPIsListUC.ascx.cs">
+      <DependentUpon>KPIsListUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\KPIsListUC.ascx.designer.cs">
+      <DependentUpon>KPIsListUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\KPIsUC.ascx.cs">
+      <DependentUpon>KPIsUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\KPIsUC.ascx.designer.cs">
+      <DependentUpon>KPIsUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\KPIsReportUC.ascx.cs">
+      <DependentUpon>KPIsReportUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\KPIsReportUC.ascx.designer.cs">
+      <DependentUpon>KPIsReportUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\NewREQUC.ascx.cs">
+      <DependentUpon>NewREQUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\NewREQUC.ascx.designer.cs">
+      <DependentUpon>NewREQUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\NewRequestUC.ascx.cs">
+      <DependentUpon>NewRequestUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\NewRequestUC.ascx.designer.cs">
+      <DependentUpon>NewRequestUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\PendingREQUC.ascx.cs">
+      <DependentUpon>PendingREQUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\PendingREQUC.ascx.designer.cs">
+      <DependentUpon>PendingREQUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\PendingRequestUC.ascx.cs">
+      <DependentUpon>PendingRequestUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\PendingRequestUC.ascx.designer.cs">
+      <DependentUpon>PendingRequestUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\PendingTicketsUC.ascx.cs">
+      <DependentUpon>PendingTicketsUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\PendingTicketsUC.ascx.designer.cs">
+      <DependentUpon>PendingTicketsUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\PendingTKUC.ascx.cs">
+      <DependentUpon>PendingTKUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\PendingTKUC.ascx.designer.cs">
+      <DependentUpon>PendingTKUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="RDetails.aspx.cs">
+      <DependentUpon>RDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RDetails.aspx.designer.cs">
+      <DependentUpon>RDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\PriorityUC.ascx.cs">
+      <DependentUpon>PriorityUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\PriorityUC.ascx.designer.cs">
+      <DependentUpon>PriorityUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\ReqDetailsUC.ascx.cs">
+      <DependentUpon>ReqDetailsUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\ReqDetailsUC.ascx.designer.cs">
+      <DependentUpon>ReqDetailsUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\REQInvolvedPartiesUC.ascx.cs">
+      <DependentUpon>REQInvolvedPartiesUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\REQInvolvedPartiesUC.ascx.designer.cs">
+      <DependentUpon>REQInvolvedPartiesUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\REQListUC.ascx.cs">
+      <DependentUpon>REQListUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\REQListUC.ascx.designer.cs">
+      <DependentUpon>REQListUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\RequestDetailsUC.ascx.cs">
+      <DependentUpon>RequestDetailsUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\RequestDetailsUC.ascx.designer.cs">
+      <DependentUpon>RequestDetailsUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\RequestInvolvedPartiesUC.ascx.cs">
+      <DependentUpon>RequestInvolvedPartiesUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\RequestInvolvedPartiesUC.ascx.designer.cs">
+      <DependentUpon>RequestInvolvedPartiesUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\RequestListUC.ascx.cs">
+      <DependentUpon>RequestListUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\RequestListUC.ascx.designer.cs">
+      <DependentUpon>RequestListUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\RequestTypeUC.ascx.cs">
+      <DependentUpon>RequestTypeUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\RequestTypeUC.ascx.designer.cs">
+      <DependentUpon>RequestTypeUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\SelectTicketCategoryUC.ascx.cs">
+      <DependentUpon>SelectTicketCategoryUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\SelectTicketCategoryUC.ascx.designer.cs">
+      <DependentUpon>SelectTicketCategoryUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\SelectTKCategoryUC.ascx.cs">
+      <DependentUpon>SelectTKCategoryUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\SelectTKCategoryUC.ascx.designer.cs">
+      <DependentUpon>SelectTKCategoryUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TicketDetailsUC.ascx.cs">
+      <DependentUpon>TicketDetailsUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TicketDetailsUC.ascx.designer.cs">
+      <DependentUpon>TicketDetailsUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TicketFollowUpUC.ascx.cs">
+      <DependentUpon>TicketFollowUpUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TicketFollowUpUC.ascx.designer.cs">
+      <DependentUpon>TicketFollowUpUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TicketListUC.ascx.cs">
+      <DependentUpon>TicketListUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TicketListUC.ascx.designer.cs">
+      <DependentUpon>TicketListUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TicketsDraftUC.ascx.cs">
+      <DependentUpon>TicketsDraftUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TicketsDraftUC.ascx.designer.cs">
+      <DependentUpon>TicketsDraftUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TicketsResolutionPerformanceUC.ascx.cs">
+      <DependentUpon>TicketsResolutionPerformanceUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TicketsResolutionPerformanceUC.ascx.designer.cs">
+      <DependentUpon>TicketsResolutionPerformanceUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TKDetailsUC.ascx.cs">
+      <DependentUpon>TKDetailsUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TKDetailsUC.ascx.designer.cs">
+      <DependentUpon>TKDetailsUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TKFollowUpUC.ascx.cs">
+      <DependentUpon>TKFollowUpUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TKFollowUpUC.ascx.designer.cs">
+      <DependentUpon>TKFollowUpUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\TKListUC.ascx.cs">
+      <DependentUpon>TKListUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\TKListUC.ascx.designer.cs">
+      <DependentUpon>TKListUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\WHBTR_ReportUC.ascx.cs">
+      <DependentUpon>WHBTR_ReportUC.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\WHBTR_ReportUC.ascx.designer.cs">
+      <DependentUpon>WHBTR_ReportUC.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="WHBTR_Report.aspx.cs">
+      <DependentUpon>WHBTR_Report.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WHBTR_Report.aspx.designer.cs">
+      <DependentUpon>WHBTR_Report.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Attachments\HelpDesk\Reply\" />
+    <Folder Include="Attachments\HelpDesk\Request\" />
+    <Folder Include="Attachments\HelpDesk\Ticket\" />
+    <Folder Include="Images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HelpDesk.BL\HelpDesk.BL.csproj">
+      <Project>{ef4b4e88-87af-4400-a0ff-f197b0b2da6f}</Project>
+      <Name>HelpDesk.BL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HelpDesk.Db\HelpDesk.Db.csproj">
+      <Project>{b31370f7-07ba-4e43-9f48-5c9d8013bf4a}</Project>
+      <Name>HelpDesk.Db</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60417</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:60417/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

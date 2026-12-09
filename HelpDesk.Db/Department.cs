@@ -1,10 +1,7 @@
 namespace HelpDesk.Db
 {
     using System;
-    using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
-    using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
 
     public partial class Department
     {
@@ -18,6 +15,5 @@ namespace HelpDesk.Db
 
         public bool? RW { get; set; }
 
-        public Guid rowguid { get; set; }
     }
 }

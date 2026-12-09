@@ -1,7 +1,4 @@
-using System;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity;
-using System.Linq;
+﻿using System.Data.Entity;
 
 namespace HelpDesk.Db
 {
@@ -23,16 +20,31 @@ namespace HelpDesk.Db
         public virtual DbSet<aspnet_Users> aspnet_Users { get; set; }
         public virtual DbSet<aspnet_WebEvent_Events> aspnet_WebEvent_Events { get; set; }
         public virtual DbSet<AssignTicket> AssignTickets { get; set; }
-        public virtual DbSet<BusinessUnit> BusinessUnits { get; set; }
+        public virtual DbSet<AssignRequest> AssignRequests { get; set; }
+        public virtual DbSet<InvolvedParties> InvolvedParties { get; set; }
         public virtual DbSet<Category> Categories { get; set; }
-        public virtual DbSet<Department> Departments { get; set; }
         public virtual DbSet<Priority> Priorities { get; set; }
         public virtual DbSet<Replying> Replyings { get; set; }
         public virtual DbSet<State> States { get; set; }
         public virtual DbSet<SubCategory> SubCategories { get; set; }
         public virtual DbSet<Ticket> Tickets { get; set; }
         public virtual DbSet<UploadedFile> UploadedFiles { get; set; }
-        public virtual DbSet<UsersInfo> UsersInfoes { get; set; }
+        public DbSet<TicketAudit> TicketAudits { get; set; }
+        public DbSet<ScheduleTime> ScheduleTime { get; set; }
+        public DbSet<RequestType> RequestTypes { get; set; }
+        public DbSet<Request> Requests { get; set; }
+        public DbSet<RequestDetails> RequestDetails { get; set; }
+        public DbSet<Ratings> Ratings { get; set; }
+        public DbSet<IssueTypes> IssueTypes { get; set; }
+        public DbSet<KPIs> KPIs { get; set; }
+        public DbSet<KPIsTarget> KPIsTarget { get; set; }
+        public DbSet<KPIsWeight> KPIsWeight { get; set; }
+        public DbSet<KPI> KPI { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
+        public DbSet<ReopenTicket> ReopenTickets { get; set; }
+        public DbSet<Holidays> Holidays { get; set; }
+        public DbSet<CalendarTable> CalendarTable { get; set; }
+        public DbSet<TicketsResolutionPerformance_Report> TicketsResolutionPerformance_Report { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -108,6 +120,12 @@ namespace HelpDesk.Db
                 .HasMany(e => e.SubCategory1)
                 .WithOptional(e => e.SubCategory2)
                 .HasForeignKey(e => e.ParentSubCategoryID);
+
+
+            //base.OnModelCreating(modelBuilder);
+
+            //// تجاهل النوع الموجود في Db
+            //modelBuilder.Ignore<HelpDesk.Db.aspnet_Users>();
         }
     }
 }

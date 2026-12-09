@@ -1,10 +1,8 @@
 namespace HelpDesk.Db
 {
     using System;
-    using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
 
     public partial class Ticket
     {
@@ -20,13 +18,14 @@ namespace HelpDesk.Db
 
         public int? ToDeptId { get; set; }
 
-        public int? PriorityId { get; set; }
+        public int PriorityId { get; set; }
 
-        public int? CategoryId { get; set; }
+        public int CategoryId { get; set; }
 
-        public int? SubCategoryId { get; set; }
+        public int SubCategoryId { get; set; }
 
         public int? StateId { get; set; }
+        public int IssueTypeId { get; set; }
 
         [StringLength(500)]
         public string Subject { get; set; }
@@ -61,6 +60,18 @@ namespace HelpDesk.Db
         [Column(TypeName = "smalldatetime")]
         public DateTime? ApprovedOn { get; set; }
 
+
+        public Guid? Rejectedby { get; set; }
+
+        public DateTime? RejectedOn { get; set; }
+
+        public bool? IsApproved { get; set; }
+
+
+        public string ResponseMessage { get; set; }
+
+        [Column(TypeName = "smalldatetime")]
+        public DateTime? ResolvedDate { get; set; }
         public bool? IsDeleted { get; set; }
     }
 }

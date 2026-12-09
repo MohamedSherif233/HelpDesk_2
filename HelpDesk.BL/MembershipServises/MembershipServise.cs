@@ -1,32 +1,36 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace HelpDesk.BL.MembershipServises
 {
     public class MembershipServise
     {
         private readonly HelpDesk.Db.Giza _context;
-        public MembershipServise(HelpDesk.Db.Giza context)
+        private readonly HelpDesk.Db.Membership.Con_GIZA _con_Gza;
+
+
+        public MembershipServise(HelpDesk.Db.Giza context , HelpDesk.Db.Membership.Con_GIZA  con_GIZA)
         {
             _context = context;
+            _con_Gza = con_GIZA;
         }
 
-        public List<HelpDesk.Db.aspnet_Users> GetAllUsers()
+        public List<HelpDesk.Db.Membership.aspnet_Users> GetAllUsers()
         {
-            return _context.aspnet_Users.ToList();
+            return _con_Gza.aspnet_Users.ToList();
         }
 
         public List<HelpDesk.Db.aspnet_Roles> GetAllRoles()
         {
             return _context.aspnet_Roles.ToList();
         }
+
         public List<HelpDesk.Db.aspnet_Applications> GetApplications()
         {
             return _context.aspnet_Applications.ToList();
         }
+
         public Guid CreateRole(Guid applicationId, string roleName, string loweredRoleName, string description)
         {
             using (var transaction = _context.Database.BeginTransaction())
@@ -52,14 +56,11 @@ namespace HelpDesk.BL.MembershipServises
                     transaction.Rollback();
                     throw;
                 }
-
             }
         }
 
-        // Updated method to get the user's role
         public string GetUserRole(string username)
         {
-            // Retrieve the user based on the username
             var user = _context.aspnet_Users.Include("aspnet_Roles")
                                             .FirstOrDefault(u => u.UserName == username);
             if (user == null)
@@ -67,14 +68,12 @@ namespace HelpDesk.BL.MembershipServises
                 return null;
             }
 
-            // Get the role name from the user's roles
             var role = user.aspnet_Roles.Select(r => r.RoleName).FirstOrDefault();
             return role;
         }
 
         public List<string> GetUserRoles(string username)
         {
-            // Retrieve the user based on the username
             var user = _context.aspnet_Users.Include("aspnet_Roles")
                                             .FirstOrDefault(u => u.UserName == username);
             if (user == null)
@@ -82,10 +81,8 @@ namespace HelpDesk.BL.MembershipServises
                 return new List<string>();
             }
 
-            // Get all role names associated with the user
             var roles = user.aspnet_Roles.Select(r => r.RoleName).ToList();
             return roles;
         }
-
     }
 }
